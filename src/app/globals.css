@@ -522,10 +522,20 @@ a.b4-button {
 
 .counter__value {
   min-width: 2.5ch;
-  text-align: center;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
   font-size: var(--b4-text-xl);
   font-weight: var(--b4-weight-bold);
   font-variant-numeric: tabular-nums;
+}
+
+/* Cifra stă exact la mijlocul butoanelor: tăiem spațiul de deasupra
+   majusculelor și de sub linia de bază (Allo are spații inegale). */
+.counter__value .b4-text-transition__item {
+  text-box: trim-both cap alphabetic;
 }
 
 /* ---------- Opțiuni (carduri selectabile) ---------- */
@@ -853,9 +863,10 @@ a.b4-button {
   padding-inline: var(--b4-space-9);
 }
 
-/* Spațiu jos ca bara fixă să nu acopere conținutul (doar pe telefon). */
+/* Spațiu jos ca bara fixă să nu acopere conținutul (doar pe telefon).
+   Pe landing spațiul e în subsol, ca fundalul lui să ajungă până la bară. */
 .page--flow,
-.page--home {
+.page--home .site-footer {
   padding-bottom: calc(96px + env(safe-area-inset-bottom));
 }
 
@@ -864,7 +875,7 @@ a.b4-button {
     display: none;
   }
   .page--flow,
-  .page--home {
+  .page--home .site-footer {
     padding-bottom: 0;
   }
 }
@@ -1658,9 +1669,8 @@ a.b4-button {
 
 .site-footer__bottom {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--b4-space-4) var(--b4-space-9);
   padding: var(--b4-space-8) 0 max(var(--b4-space-8), env(safe-area-inset-bottom));
   color: var(--b4-text-tertiary);
@@ -1877,19 +1887,27 @@ a.b4-button {
 }
 
 /* Comutatorul de sunete din subsol: text discret, ținta de 44px. */
+@media (min-width: 640px) {
+  .site-footer__bottom {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
 .sound-toggle {
   min-height: 44px;
-  padding: 0 var(--b4-space-6);
+  margin: calc(var(--b4-space-6) * -1) 0;
+  padding: 0;
   border: 0;
-  border-radius: var(--b4-radius-full);
-  background: var(--b4-surface-1);
-  color: var(--b4-text-secondary);
+  background: transparent;
+  color: var(--b4-text-tertiary);
   font: inherit;
   font-size: var(--b4-text-sm);
   cursor: pointer;
 }
 
-.sound-toggle[aria-pressed="false"] {
-  color: var(--b4-text-tertiary);
-  background: transparent;
+.sound-toggle:hover {
+  color: var(--b4-text-primary);
 }
