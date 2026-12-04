@@ -34,8 +34,14 @@
   opacity: 0.5;
 }
 
+/* Center the glyph in its slot, like .b4-button__icon. Without it an icon
+   smaller than the slot (a 20px svg in the 24px lg slot) sat in the
+   top-left corner, visibly off-center inside the round button. */
 .b4-icon-button__icon {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   width: var(--b4-space-8);
   height: var(--b4-space-8);
 }
