@@ -57,7 +57,7 @@ export function CancelPanel({ code, token, refundBani }: { code: string; token: 
   return (
     <div className="section">
       {error && (
-        <div style={{ marginBottom: "var(--b4-space-4)" }}>
+        <div className="stack-gap">
           <InlineAlert tone="danger" title="Nu am putut anula">
             {error}
           </InlineAlert>
@@ -68,7 +68,7 @@ export function CancelPanel({ code, token, refundBani }: { code: string; token: 
         size="lg"
         onAction={cancel}
         statusLabels={{ idle: "Anulează rezervarea", pending: "Se anulează…", error: "Încearcă din nou" }}
-        style={{ width: "100%" }}
+        className="full-width"
       >
         {refundBani > 0 ? `Anulează și primește ${formatRon(refundBani)}` : "Anulează rezervarea"}
       </Button>

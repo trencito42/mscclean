@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { BackIcon } from "@/components/icons";
 import { CancelPanel } from "@/components/payments/CancelPanel";
+import { StatusActions, StatusCard } from "@/components/site/StatusCard";
 import { bookingTokenSecret, verifyBookingToken } from "@/lib/booking-token";
 import { formatWhenRo } from "@/lib/dates";
 import { formatRon } from "@/lib/settings";
@@ -24,24 +24,39 @@ export default async function CancelPage({
 
   if (!preview) {
     return (
-      <Shell>
-        <h1 className="title">Link invalid</h1>
-        <p className="lead">Nu găsim rezervarea. Verifică linkul primit la confirmare sau sună-ne.</p>
-      </Shell>
+      <StatusCard
+        tone="warning"
+        title="Link invalid"
+        lead="Nu găsim rezervarea. Verifică linkul primit la confirmare sau contactează-ne."
+      >
+        <StatusActions>
+          <a className="b4-button b4-button--secondary b4-button--lg" href="/">
+            Înapoi la pagina principală
+          </a>
+        </StatusActions>
+      </StatusCard>
     );
   }
 
   const { booking, paidBani, plan } = preview;
 
   return (
-    <Shell>
-      <h1 className="title">Anulezi rezervarea?</h1>
-      <p className="lead">
-        {booking.code}, {formatWhenRo(booking.startsAt)}.
-      </p>
-
+    <StatusCard
+      title={plan.ok ? "Anulezi rezervarea?" : "Rezervarea nu mai poate fi anulată"}
+      lead={<>Curățenia {formatWhenRo(booking.startsAt)}.</>}
+    >
+      <span className="code" aria-label={`Codul rezervării: ${booking.code}`}>
+        {booking.code}
+      </span>
       {!plan.ok ? (
-        <p className="lead">{plan.reason}</p>
+        <>
+          <p className="note">{plan.reason}</p>
+          <StatusActions>
+            <a className="b4-button b4-button--secondary b4-button--lg" href="/">
+              Înapoi la pagina principală
+            </a>
+          </StatusActions>
+        </>
       ) : (
         <>
           <div className="section summary">
@@ -58,7 +73,7 @@ export default async function CancelPage({
               <span>{formatRon(plan.refundBani)}</span>
             </div>
           </div>
-          <p className="small muted">
+          <p className="note">
             {plan.free
               ? `Anulezi cu mai mult de ${booking.policy.freeHoursBefore} ore înainte, deci fără taxă.`
               : `Mai sunt mai puțin de ${booking.policy.freeHoursBefore} ore până la curățenie, așa că reținem ${booking.policy.lateFeePercent}% din prețul ei.`}
@@ -66,20 +81,6 @@ export default async function CancelPage({
           <CancelPanel code={booking.code} token={token} refundBani={plan.refundBani} />
         </>
       )}
-    </Shell>
-  );
-}
-
-function Shell({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="shell">
-      <header className="topbar">
-        <a className="back-link" href="/">
-          <BackIcon />
-          Acasă
-        </a>
-      </header>
-      <div style={{ marginTop: "var(--b4-space-6)" }}>{children}</div>
-    </div>
+    </StatusCard>
   );
 }

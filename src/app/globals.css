@@ -1108,6 +1108,41 @@ a.b4-button {
   margin-bottom: var(--b4-space-6);
 }
 
+.done__icon[data-tone="pending"] {
+  background: var(--b4-info-bg);
+  color: var(--b4-info);
+}
+
+.done__icon[data-tone="warning"] {
+  background: var(--b4-warning-bg);
+  color: var(--b4-warning);
+}
+
+.done__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--b4-space-3);
+}
+
+.done__actions .b4-button {
+  min-height: 52px;
+}
+
+@media (min-width: 640px) {
+  .done__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.stack-gap {
+  margin-bottom: var(--b4-space-4);
+}
+
 .done__lead::first-letter {
   text-transform: uppercase;
 }

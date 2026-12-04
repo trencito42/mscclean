@@ -13,7 +13,8 @@ import { formatRon, teamHourlyRate, type BusinessSettings } from "@/lib/settings
 import type { DayAvailability } from "@/lib/slots";
 import { Counter } from "../Counter";
 import { BackIcon, CheckIcon, ShieldIcon } from "../icons";
-import { Brand, SiteHeader } from "../site/SiteHeader";
+import { Brand } from "../site/SiteHeader";
+import { StatusActions, StatusCard } from "../site/StatusCard";
 import { bookingReducer, dayParts, formatWhen, toQuoteInput, type BookingAction, type BookingState } from "./state";
 
 const STEPS = ["Locuința", "Data și ora", "Adresa și plata"] as const;
@@ -57,7 +58,7 @@ export function BookingFlow({ settings, initial }: Props) {
 
   const availability = useAvailability(step >= 1 && quote ? quote.durationMinutes : null);
 
-  if (confirmation) return <Confirmation confirmation={confirmation} state={state} settings={settings} />;
+  if (confirmation) return <Confirmation confirmation={confirmation} settings={settings} />;
 
   const layout = { step, quote, state, settings };
 
@@ -939,26 +940,13 @@ function PriceBar({
 
 function Confirmation({
   confirmation,
-  state,
   settings: s,
 }: {
   confirmation: BookingConfirmation;
-  state: BookingState;
   settings: BusinessSettings;
 }) {
   return (
-    <div className="page">
-      <SiteHeader cta={false} />
-      <main className="container done">
-      <div className="done__card">
-      <div className="done__icon">
-        <CheckIcon width={32} height={32} />
-      </div>
-      <h1 className="title">Rezervarea e confirmată</h1>
-      <p className="lead done__lead">
-        Venim {formatWhen(confirmation.startsAt)}.
-        {!confirmation.demo && ` Ți-am trimis detaliile pe ${state.email}.`}
-      </p>
+    <StatusCard tone="success" title="Rezervarea e confirmată" lead={<>Venim {formatWhen(confirmation.startsAt)}.</>}>
       <span className="code" aria-label={`Codul rezervării: ${confirmation.code}`}>
         {confirmation.code}
       </span>
@@ -979,13 +967,11 @@ function Confirmation({
           <span>{s.cancellation.freeHoursBefore} h înainte</span>
         </div>
       </div>
-      <div className="section">
+      <StatusActions>
         <a className="b4-button b4-button--secondary b4-button--lg" href="/">
           Înapoi la pagina principală
         </a>
-      </div>
-      </div>
-      </main>
-    </div>
+      </StatusActions>
+    </StatusCard>
   );
 }

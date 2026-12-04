@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { eq } from "drizzle-orm";
 import { getDb, schema } from "@/db";
-import { BackIcon, CheckIcon } from "@/components/icons";
-import { NavButton } from "@/components/payments/NavButton";
+import { StatusActions, StatusCard } from "@/components/site/StatusCard";
 import { bookingTokenSecret, signBookingToken } from "@/lib/booking-token";
 import { formatWhenRo } from "@/lib/dates";
 import { formatRon } from "@/lib/settings";
@@ -42,45 +41,43 @@ export default async function ConfirmationPage({
 
   if (result.status === "unpaid") {
     return (
-      <Shell>
-        <h1 className="title">Plata se procesează</h1>
-        <p className="lead">
-          Banca încă procesează plata. Rezervarea se confirmă automat imediat ce plata trece; poți reîncărca pagina în
-          câteva minute.
-        </p>
-      </Shell>
+      <StatusCard
+        tone="pending"
+        title="Plata se procesează"
+        lead="Banca încă procesează plata. Rezervarea se confirmă automat imediat ce plata trece; reîncarcă pagina în câteva minute."
+      />
     );
   }
 
   if (result.status === "refunded" && booking) {
     return (
-      <Shell>
-        <h1 className="title">Plata a fost returnată</h1>
-        <p className="lead">
-          {result.reason} Ți-am returnat integral {formatRon(amountBani)}; banii apar pe card în 5–10 zile lucrătoare.
-        </p>
-        <div className="section">
-          <NavButton href="/rezervare" variant="primary">
+      <StatusCard
+        tone="warning"
+        title="Plata a fost returnată"
+        lead={`${result.reason} Ți-am returnat integral ${formatRon(amountBani)}; banii apar pe card în 5–10 zile lucrătoare.`}
+      >
+        <StatusActions>
+          <a className="b4-button b4-button--primary b4-button--lg" href="/rezervare">
             Alege altă oră
-          </NavButton>
-        </div>
-      </Shell>
+          </a>
+        </StatusActions>
+      </StatusCard>
     );
   }
 
   if (result.status !== "confirmed" || !booking) {
     return (
-      <Shell>
-        <h1 className="title">Nu găsim plata</h1>
-        <p className="lead">
-          Dacă ai plătit, rezervarea se confirmă automat în câteva minute. Dacă nu, poți încerca din nou.
-        </p>
-        <div className="section">
-          <NavButton href="/rezervare" variant="primary">
+      <StatusCard
+        tone="warning"
+        title="Nu găsim plata"
+        lead="Dacă ai plătit, rezervarea se confirmă automat în câteva minute. Dacă nu, poți încerca din nou."
+      >
+        <StatusActions>
+          <a className="b4-button b4-button--primary b4-button--lg" href="/rezervare">
             Înapoi la rezervare
-          </NavButton>
-        </div>
-      </Shell>
+          </a>
+        </StatusActions>
+      </StatusCard>
     );
   }
 
@@ -90,12 +87,7 @@ export default async function ConfirmationPage({
     : null;
 
   return (
-    <div className="shell done">
-      <div className="done__icon">
-        <CheckIcon width={32} height={32} />
-      </div>
-      <h1 className="title">Rezervarea e confirmată</h1>
-      <p className="lead">Venim {formatWhenRo(booking.startsAt)}.</p>
+    <StatusCard tone="success" title="Rezervarea e confirmată" lead={<>Venim {formatWhenRo(booking.startsAt)}.</>}>
       <span className="code" aria-label={`Codul rezervării: ${booking.code}`}>
         {booking.code}
       </span>
@@ -114,27 +106,20 @@ export default async function ConfirmationPage({
         </div>
       </div>
       {manageHref && (
-        <p className="small muted">
-          Păstrează acest link ca să poți anula: <a href={manageHref}>gestionează rezervarea</a>.
+        <p className="note">
+          Salvează linkul „Gestionează rezervarea” (de exemplu, în favorite): de acolo poți anula.
         </p>
       )}
-      <div className="section">
-        <NavButton href="/">Înapoi la pagina principală</NavButton>
-      </div>
-    </div>
-  );
-}
-
-function Shell({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="shell">
-      <header className="topbar">
-        <a className="back-link" href="/">
-          <BackIcon />
-          Acasă
+      <StatusActions>
+        <a className="b4-button b4-button--secondary b4-button--lg" href="/">
+          Înapoi la pagina principală
         </a>
-      </header>
-      <div style={{ marginTop: "var(--b4-space-6)" }}>{children}</div>
-    </div>
+        {manageHref && (
+          <a className="b4-button b4-button--ghost b4-button--lg" href={manageHref}>
+            Gestionează rezervarea
+          </a>
+        )}
+      </StatusActions>
+    </StatusCard>
   );
 }
