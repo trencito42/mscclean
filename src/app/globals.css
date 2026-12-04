@@ -1741,3 +1741,84 @@ a.b4-button {
   text-align: center;
   line-height: 1.2;
 }
+
+/* ---------- Pasul „Când venim?” ---------- */
+
+.calendar__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--b4-space-6);
+  margin-bottom: var(--b4-space-6);
+}
+
+.calendar__head .section__head {
+  margin: 0;
+}
+
+.calendar__caption {
+  font-size: var(--b4-text-sm);
+  color: var(--b4-text-secondary);
+}
+
+.weekdays {
+  display: none;
+}
+
+/* Desktop: calendar lunar compact în stânga, orele în dreapta. */
+@media (min-width: 1024px) {
+  .date-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--b4-space-12);
+    align-items: start;
+    margin-top: var(--b4-space-11);
+  }
+
+  .flow .date-layout > .section {
+    margin-top: 0;
+  }
+
+  .weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--b4-space-4);
+    margin-bottom: var(--b4-space-4);
+    font-size: var(--b4-text-xs);
+    font-weight: var(--b4-weight-semibold);
+    color: var(--b4-text-tertiary);
+    text-align: center;
+  }
+
+  .day-strip .day {
+    aspect-ratio: 1;
+    padding: 0;
+    justify-content: center;
+    border-radius: var(--b4-radius-lg);
+  }
+
+  .day-strip .day__dow,
+  .day-strip .day__month {
+    display: none;
+  }
+
+  .day-strip .day__num {
+    font-size: var(--b4-text-lg);
+    font-weight: var(--b4-weight-semibold);
+  }
+
+  /* Prima zi a unei luni noi își arată luna, ca trecerea să fie clară. */
+  .day-strip .day[data-month-start] .day__month {
+    display: block;
+    font-size: var(--b4-text-2xs);
+    line-height: 1;
+  }
+
+  .date-layout .slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .date-layout .slot {
+    min-height: 48px;
+  }
+}

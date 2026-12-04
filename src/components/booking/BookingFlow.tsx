@@ -551,6 +551,20 @@ function useAvailability(durationMinutes: number | null): AvailabilityState {
   return { days, error, reload: useCallback(() => setNonce((n) => n + 1), []) };
 }
 
+const WEEKDAYS = ["Lu", "Ma", "Mi", "Jo", "Vi", "Sâ", "Du"];
+
+const monthName = (day: string) =>
+  new Intl.DateTimeFormat("ro-RO", { timeZone: "Europe/Bucharest", month: "long", year: "numeric" }).format(
+    new Date(`${day}T12:00:00Z`),
+  );
+
+/** „decembrie 2026” sau „decembrie 2026 – ianuarie 2027”. */
+function monthRange(days: DayAvailability[]): string {
+  const first = monthName(days[0].day);
+  const last = monthName(days[days.length - 1].day);
+  return first === last ? first : `${first} – ${last}`;
+}
+
 function StepDate({
   state,
   dispatch,
@@ -584,10 +598,14 @@ function StepDate({
       </h1>
       <p className="lead">Programăm {durationLabel(quote.durationMinutes)}.</p>
 
+      <div className="date-layout">
       <section className="section" aria-labelledby="h-day">
-        <h2 id="h-day" className="section__head">
-          Ziua
-        </h2>
+        <div className="calendar__head">
+          <h2 id="h-day" className="section__head">
+            Ziua
+          </h2>
+          {days && days.length > 0 && <span className="calendar__caption">{monthRange(days)}</span>}
+        </div>
         {error ? (
           <InlineAlert tone="danger" title="Eroare">
             {error}{" "}
@@ -602,6 +620,12 @@ function StepDate({
             ))}
           </div>
         ) : (
+          <>
+          <div className="weekdays" aria-hidden="true">
+            {WEEKDAYS.map((w) => (
+              <span key={w}>{w}</span>
+            ))}
+          </div>
           <div className="day-strip" ref={stripRef} role="group" aria-label="Alege ziua">
             {days.map((d, i) => {
               const p = dayParts(d.day);
@@ -614,6 +638,7 @@ function StepDate({
                   type="button"
                   className="day"
                   data-column={column}
+                  data-month-start={d.day.endsWith("-01") || undefined}
                   aria-pressed={state.day === d.day}
                   aria-label={`${p.long}${free ? "" : ", ocupat"}`}
                   disabled={!free}
@@ -626,6 +651,7 @@ function StepDate({
               );
             })}
           </div>
+          </>
         )}
       </section>
 
@@ -634,6 +660,7 @@ function StepDate({
           <h2 id="h-time" className="section__head">
             Ora de început
           </h2>
+          {selected && <p className="section__hint capitalize">{dayParts(selected.day).long}</p>}
           {selected && selected.slots.some((x) => x.available) ? (
             <div className="slots" role="group" aria-labelledby="h-time">
               {selected.slots.map((x) => (
@@ -652,7 +679,7 @@ function StepDate({
           ) : (
             <div className="empty-day">
               {days.some((d) => d.slots.some((x) => x.available))
-                ? "Alege o zi de mai sus."
+                ? "Alege o zi din calendar."
                 : `Nu mai avem ore libere în următoarele ${s.schedule.bookingWindowDays} zile. Sună-ne și găsim o soluție.`}
             </div>
           )}
@@ -664,6 +691,7 @@ function StepDate({
           )}
         </section>
       )}
+      </div>
     </>
   );
 }
