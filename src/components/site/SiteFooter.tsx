@@ -1,5 +1,6 @@
 import type { BusinessSettings } from "@/lib/settings";
 import { Brand } from "./SiteHeader";
+import { SoundToggle } from "./UiSounds";
 
 const DAY_NAMES = ["duminică", "luni", "marți", "miercuri", "joi", "vineri", "sâmbătă"];
 
@@ -54,6 +55,7 @@ export function SiteFooter({ settings: s }: { settings: BusinessSettings }) {
         <div className="site-footer__bottom">
           <span>© {year} MSC Cleaning</span>
           <span>Plăți online securizate prin card</span>
+          <SoundToggle />
         </div>
       </div>
     </footer>

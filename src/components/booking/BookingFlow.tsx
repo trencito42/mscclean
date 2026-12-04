@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, Checkbox, InlineAlert, NumberTransition, Skeleton, Stepper as B4Stepper, TextField, Textarea } from "@b4/react";
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import {
   bookingRequestSchema,
   type BookingConfirmation,
@@ -14,6 +14,7 @@ import type { DayAvailability } from "@/lib/slots";
 import { Counter } from "../Counter";
 import { BackIcon, CheckIcon, ShieldIcon } from "../icons";
 import { Brand } from "../site/SiteHeader";
+import { PlayOnMount } from "../site/UiSounds";
 import { StatusActions, StatusCard } from "../site/StatusCard";
 import { bookingReducer, dayParts, formatWhen, toQuoteInput, type BookingAction, type BookingState } from "./state";
 
@@ -608,6 +609,7 @@ function StepDate({
         </div>
         {error ? (
           <InlineAlert tone="danger" title="Eroare">
+            <PlayOnMount sound="error" />
             {error}{" "}
             <Button variant="secondary" size="sm" onClick={reload}>
               Reîncearcă
@@ -629,16 +631,21 @@ function StepDate({
           <div className="day-strip" ref={stripRef} role="group" aria-label="Alege ziua">
             {days.map((d, i) => {
               const p = dayParts(d.day);
-              // Pe desktop zilele stau în coloane luni–duminică; prima își alege coloana.
-              const column = i === 0 ? ((new Date(`${d.day}T12:00:00Z`).getUTCDay() + 6) % 7) + 1 : undefined;
+              // Pe desktop fiecare lună are rândul ei cu numele lunii, iar prima zi își alege coloana (luni–duminică).
+              const newMonth = i === 0 || d.day.slice(0, 7) !== days[i - 1].day.slice(0, 7);
+              const column = newMonth ? ((new Date(`${d.day}T12:00:00Z`).getUTCDay() + 6) % 7) + 1 : undefined;
               const free = d.slots.some((x) => x.available);
               return (
+                <Fragment key={d.day}>
+                {newMonth && (
+                  <span className="day-strip__month capitalize" aria-hidden="true">
+                    {monthName(d.day)}
+                  </span>
+                )}
                 <button
-                  key={d.day}
                   type="button"
                   className="day"
                   data-column={column}
-                  data-month-start={d.day.endsWith("-01") || undefined}
                   aria-pressed={state.day === d.day}
                   aria-label={`${p.long}${free ? "" : ", ocupat"}`}
                   disabled={!free}
@@ -648,6 +655,7 @@ function StepDate({
                   <span className="day__num">{p.num}</span>
                   <span className="day__month">{p.month}</span>
                 </button>
+                </Fragment>
               );
             })}
           </div>
@@ -920,6 +928,7 @@ function StepDetails({
       {serverError && (
         <div className="section">
           <InlineAlert tone="danger" title="Rezervarea nu a mers">
+            <PlayOnMount key={serverError} sound="error" />
             {serverError}
           </InlineAlert>
         </div>

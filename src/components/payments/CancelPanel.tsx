@@ -1,6 +1,7 @@
 "use client";
 
 import { Button, InlineAlert } from "@b4/react";
+import { PlayOnMount } from "../site/UiSounds";
 import { useState } from "react";
 import { formatRon } from "@/lib/settings";
 
@@ -44,6 +45,7 @@ export function CancelPanel({ code, token, refundBani }: { code: string; token: 
     return (
       <div className="section">
         <InlineAlert tone={result.refundStatus === "failed" ? "warning" : "success"} title="Rezervarea a fost anulată">
+          <PlayOnMount sound={result.refundStatus === "failed" ? "error" : "success"} />
           {refund === 0
             ? "Nu era nimic de rambursat."
             : result.refundStatus === "failed"
@@ -59,6 +61,7 @@ export function CancelPanel({ code, token, refundBani }: { code: string; token: 
       {error && (
         <div className="stack-gap">
           <InlineAlert tone="danger" title="Nu am putut anula">
+            <PlayOnMount key={error} sound="error" />
             {error}
           </InlineAlert>
         </div>

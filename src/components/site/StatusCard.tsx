@@ -1,5 +1,6 @@
 import { AlertIcon, CheckIcon, ClockIcon } from "../icons";
 import { SiteHeader } from "./SiteHeader";
+import { PlayOnMount } from "./UiSounds";
 
 type Tone = "success" | "pending" | "warning";
 
@@ -29,6 +30,7 @@ export function StatusCard({
       <SiteHeader cta={false} />
       <main className="container done">
         <div className="done__card">
+          {tone === "success" && <PlayOnMount sound="success" />}
           {tone && (
             <div className="done__icon" data-tone={tone}>
               {ICONS[tone]}

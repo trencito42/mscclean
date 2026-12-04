@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "@b4/tokens/css";
 import "@b4/react/styles.css";
+import "allo-font/friendly";
 import "./globals.css";
+import { UiSounds } from "@/components/site/UiSounds";
 
 export const metadata: Metadata = {
   title: "MSC Cleaning: curățenie acasă în București",
@@ -29,7 +31,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <UiSounds />
+      </body>
     </html>
   );
 }
