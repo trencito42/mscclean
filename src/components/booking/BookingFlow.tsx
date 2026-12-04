@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Checkbox, InlineAlert, NumberTransition, Skeleton, TextField, Textarea } from "@b4/react";
+import { Button, Checkbox, InlineAlert, NumberTransition, Skeleton, Stepper as B4Stepper, TextField, Textarea } from "@b4/react";
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import {
   bookingRequestSchema,
@@ -12,7 +12,8 @@ import { computeQuote, durationLabel, hoursLabel, recommendHours, roomsLabel, ty
 import { formatRon, teamHourlyRate, type BusinessSettings } from "@/lib/settings";
 import type { DayAvailability } from "@/lib/slots";
 import { Counter } from "../Counter";
-import { BackIcon, BrandMark, CheckIcon } from "../icons";
+import { BackIcon, CheckIcon, ShieldIcon } from "../icons";
+import { Brand, SiteHeader } from "../site/SiteHeader";
 import { bookingReducer, dayParts, formatWhen, toQuoteInput, type BookingAction, type BookingState } from "./state";
 
 const STEPS = ["Locuința", "Data și ora", "Adresa și plata"] as const;
@@ -58,68 +59,225 @@ export function BookingFlow({ settings, initial }: Props) {
 
   if (confirmation) return <Confirmation confirmation={confirmation} state={state} settings={settings} />;
 
+  const layout = { step, quote, state, settings };
+
   return (
-    <div className="with-pricebar">
-      <header className="shell topbar">
-        {step === 0 ? (
-          <a className="brand" href="/">
-            <span className="brand__mark">
-              <BrandMark />
-            </span>
-            MSC Cleaning
-          </a>
-        ) : (
-          <button type="button" className="back-link" onClick={() => window.history.back()}>
-            <BackIcon />
-            Înapoi
-          </button>
-        )}
-      </header>
+    <div className="page page--flow">
+      <FlowHeader />
 
-      <div className="shell">
-        <div className="steps" aria-hidden="true">
-          {STEPS.map((label, i) => (
-            <span key={label} className="steps__bar" data-done={i <= step} />
-          ))}
-        </div>
-        <p className="steps__label">
-          Pasul {step + 1} din {STEPS.length}: {STEPS[step]}
-        </p>
-
-        {step === 0 && <StepHome state={state} dispatch={dispatch} settings={settings} quote={quote} />}
-        {step === 1 && quote && (
-          <StepDate state={state} dispatch={dispatch} settings={settings} quote={quote} availability={availability} />
-        )}
-        {step === 2 && quote && (
-          <StepDetails
-            state={state}
-            dispatch={dispatch}
-            settings={settings}
-            quote={quote}
-            onConfirmed={setConfirmation}
-            onSlotTaken={() => {
-              dispatch({ type: "set", patch: { slotStart: null } });
-              availability.reload();
-              goTo(1);
-            }}
-          />
-        )}
-      </div>
-
-      {step < 2 && (
-        <PriceBar quote={quote} settings={settings}>
-          {step === 0 ? (
-            <Button variant="primary" size="lg" disabled={!quote} onClick={() => goTo(1)}>
+      {step === 0 && (
+        <FlowLayout
+          {...layout}
+          action={(where) => (
+            <Button variant="primary" size="lg" disabled={!quote} onClick={() => goTo(1)} data-where={where}>
               Alege data
             </Button>
-          ) : (
-            <Button variant="primary" size="lg" disabled={!state.slotStart} onClick={() => goTo(2)}>
+          )}
+        >
+          <StepHome state={state} dispatch={dispatch} settings={settings} quote={quote} />
+        </FlowLayout>
+      )}
+      {step === 1 && quote && (
+        <FlowLayout
+          {...layout}
+          action={(where) => (
+            <Button variant="primary" size="lg" disabled={!state.slotStart} onClick={() => goTo(2)} data-where={where}>
               Continuă
             </Button>
           )}
-        </PriceBar>
+        >
+          <StepDate state={state} dispatch={dispatch} settings={settings} quote={quote} availability={availability} />
+        </FlowLayout>
+      )}
+      {step === 2 && quote && (
+        <StepDetails
+          state={state}
+          dispatch={dispatch}
+          settings={settings}
+          quote={quote}
+          onConfirmed={setConfirmation}
+          onSlotTaken={() => {
+            dispatch({ type: "set", patch: { slotStart: null } });
+            availability.reload();
+            goTo(1);
+          }}
+        />
       )}
     </div>
+  );
+}
+
+/* ---------------------------------------------------------------------------
+ * Cadrul fluxului: antet, pași, coloana principală + rezumatul (desktop)
+ * sau bara de preț fixă jos (telefon).
+ * ------------------------------------------------------------------------- */
+
+function FlowHeader() {
+  return (
+    <header className="site-header">
+      <div className="container site-header__inner">
+        <Brand />
+        <span className="site-header__secure">
+          <ShieldIcon width={18} height={18} />
+          Plată securizată
+        </span>
+      </div>
+    </header>
+  );
+}
+
+function Stepper({ step }: { step: number }) {
+  return (
+    <B4Stepper
+      className="flow__stepper"
+      aria-label={`Pasul ${step + 1} din ${STEPS.length}: ${STEPS[step]}`}
+      steps={STEPS.map((label) => ({ label }))}
+      activeStep={step}
+    />
+  );
+}
+
+type ActionSlot = (where: "aside" | "bar") => React.ReactNode;
+
+function FlowLayout({
+  step,
+  quote,
+  state,
+  settings,
+  action,
+  children,
+}: {
+  step: number;
+  quote: Quote | null;
+  state: BookingState;
+  settings: BusinessSettings;
+  action: ActionSlot;
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <div className="container flow">
+        <div className="flow__main">
+          <div className="flow__top">
+            {step > 0 && (
+              <button type="button" className="back-link" onClick={() => window.history.back()}>
+                <BackIcon />
+                Înapoi
+              </button>
+            )}
+            <Stepper step={step} />
+          </div>
+          {children}
+        </div>
+        <div className="flow__aside">
+          <OrderSummary quote={quote} state={state} settings={settings} action={action("aside")} />
+        </div>
+      </div>
+      <PriceBar quote={quote} settings={settings}>
+        {action("bar")}
+      </PriceBar>
+    </>
+  );
+}
+
+function SummaryLines({ quote }: { quote: Quote }) {
+  return (
+    <>
+      {quote.lines.map((l) => (
+        <div className="summary__row" key={l.label}>
+          <span>{l.label}</span>
+          <span>{formatRon(l.amount)}</span>
+        </div>
+      ))}
+      {quote.discountPercent > 0 && (
+        <div className="summary__row summary__row--discount">
+          <span>Reducere {quote.discountPercent}%</span>
+          <span>−{formatRon(quote.listPrice - quote.sessionPrice)}</span>
+        </div>
+      )}
+      {quote.sessionsCharged > 1 && (
+        <div className="summary__row">
+          <span>
+            {quote.sessionsCharged} curățenii × {formatRon(quote.sessionPrice)}
+          </span>
+          <span />
+        </div>
+      )}
+      <div className="summary__row summary__row--total">
+        <span>De plată acum</span>
+        <span>{formatRon(quote.totalDue)}</span>
+      </div>
+    </>
+  );
+}
+
+/** Rezumatul din dreapta, pe desktop. Pe telefon îl înlocuiește bara de preț. */
+function OrderSummary({
+  quote,
+  state,
+  settings: s,
+  action,
+}: {
+  quote: Quote | null;
+  state: BookingState;
+  settings: BusinessSettings;
+  action: React.ReactNode;
+}) {
+  const service = s.serviceTypes.find((t) => t.id === state.serviceTypeId);
+  const condition = s.estimate.conditions.find((c) => c.id === state.conditionId);
+  const frequency = s.frequencies.find((f) => f.id === state.frequencyId);
+
+  return (
+    <aside className="order" aria-label="Rezumatul rezervării">
+      <h2 className="order__title">Rezervarea ta</h2>
+      <dl className="order__meta">
+        <div>
+          <dt>Serviciu</dt>
+          <dd>{service?.label}</dd>
+        </div>
+        <div>
+          <dt>Locuința</dt>
+          <dd>
+            {roomsLabel(state.rooms)}
+            {condition ? `, ${condition.label.toLowerCase()}` : ""}
+          </dd>
+        </div>
+        {quote && (
+          <div>
+            <dt>Durată</dt>
+            <dd>{durationLabel(quote.durationMinutes)}</dd>
+          </div>
+        )}
+        <div>
+          <dt>Frecvență</dt>
+          <dd>{frequency?.label}</dd>
+        </div>
+        {state.slotStart && (
+          <div>
+            <dt>Când</dt>
+            <dd className="capitalize">{formatWhen(state.slotStart)}</dd>
+          </div>
+        )}
+      </dl>
+      <div className="order__lines">
+        {quote ? <SummaryLines quote={quote} /> : <p className="muted small">Alege opțiunile ca să vezi prețul.</p>}
+      </div>
+      <div className="order__action">{action}</div>
+      <ul className="order__assurances">
+        <li>
+          <CheckIcon width={16} height={16} />
+          Anulare gratuită cu {s.cancellation.freeHoursBefore}h înainte
+        </li>
+        <li>
+          <CheckIcon width={16} height={16} />
+          Toate produsele incluse
+        </li>
+        <li>
+          <CheckIcon width={16} height={16} />
+          Plată securizată cu cardul
+        </li>
+      </ul>
+    </aside>
   );
 }
 
@@ -144,7 +302,7 @@ function StepHome({ state, dispatch, settings: s }: StepProps) {
 
   return (
     <>
-      <h1 className="title" style={{ marginTop: "var(--b4-space-6)" }}>
+      <h1 className="step-title">
         Spune-ne despre locuință
       </h1>
 
@@ -152,7 +310,7 @@ function StepHome({ state, dispatch, settings: s }: StepProps) {
         <h2 id="h-service" className="section__head">
           Ce curățăm?
         </h2>
-        <div className="options" role="radiogroup" aria-labelledby="h-service">
+        <div className="options options--services" role="radiogroup" aria-labelledby="h-service">
           {services.map((t) => (
             <button
               key={t.id}
@@ -173,7 +331,7 @@ function StepHome({ state, dispatch, settings: s }: StepProps) {
         <h2 id="h-home" className="section__head">
           Cum arată acum?
         </h2>
-        <div className="panel" style={{ marginBottom: "var(--b4-space-3)" }}>
+        <div className="panel panel--spaced">
           <Counter
             label="Camere"
             hint="Fără bucătărie și baie"
@@ -184,7 +342,7 @@ function StepHome({ state, dispatch, settings: s }: StepProps) {
             onChange={(rooms) => dispatch({ type: "home", patch: { rooms }, settings: s })}
           />
         </div>
-        <div className="options" role="radiogroup" aria-label="Cât de murdar e">
+        <div className="options options--conditions" role="radiogroup" aria-label="Cât de murdar e">
           {s.estimate.conditions.map((c) => (
             <button
               key={c.id}
@@ -213,8 +371,7 @@ function StepHome({ state, dispatch, settings: s }: StepProps) {
               {" "}
               <button
                 type="button"
-                className="back-link small"
-                style={{ display: "inline", minHeight: 0, padding: 0, color: "var(--b4-accent-text)" }}
+                className="link-button"
                 onClick={() => dispatch({ type: "hours", hours: recommended })}
               >
                 Folosește recomandarea
@@ -234,7 +391,7 @@ function StepHome({ state, dispatch, settings: s }: StepProps) {
             onChange={(hours) => dispatch({ type: "hours", hours })}
           />
         </div>
-        <p className="small muted" style={{ marginTop: "var(--b4-space-3)" }}>
+        <p className="note">
           Incluse în preț: geamuri, frigider, cuptor, balcon și toate produsele de curățenie.
         </p>
       </section>
@@ -266,7 +423,7 @@ function StepHome({ state, dispatch, settings: s }: StepProps) {
         <h2 id="h-freq" className="section__head">
           Cât de des?
         </h2>
-        <div className="options options--2" role="radiogroup" aria-labelledby="h-freq">
+        <div className="options options--2 options--4" role="radiogroup" aria-labelledby="h-freq">
           {frequencies.map((f) => (
             <button
               key={f.id}
@@ -323,7 +480,7 @@ function PaymentModeChoice({ state, dispatch, settings: s }: Omit<StepProps, "qu
         >
           <span>
             <span className="option__title">La fiecare curățenie</span>
-            <span className="option__desc" style={{ display: "block" }}>
+            <span className="option__desc option__desc--block">
               Cardul e debitat după fiecare vizită.
             </span>
           </span>
@@ -340,14 +497,14 @@ function PaymentModeChoice({ state, dispatch, settings: s }: Omit<StepProps, "qu
             <span className="option__title">
               Pachet de {s.prepay.sessions}, plătit acum
             </span>
-            <span className="option__tag" style={{ display: "block" }}>
+            <span className="option__tag option__desc--block">
               Încă {s.prepay.extraDiscountPercent}% reducere
             </span>
           </span>
           {prepaid && (
             <span className="option__price">
               {formatRon(prepaid.sessionPrice)}
-              <span className="small muted" style={{ display: "block", fontWeight: 400, textAlign: "right" }}>
+              <span className="option__unit">
                 / curățenie
               </span>
             </span>
@@ -421,7 +578,7 @@ function StepDate({
 
   return (
     <>
-      <h1 className="title" style={{ marginTop: "var(--b4-space-6)" }}>
+      <h1 className="step-title">
         Când venim?
       </h1>
       <p className="lead">Programăm {durationLabel(quote.durationMinutes)}.</p>
@@ -496,7 +653,7 @@ function StepDate({
             </div>
           )}
           {frequency && frequency.intervalDays > 0 && state.slotStart && (
-            <p className="small muted" style={{ marginTop: "var(--b4-space-4)" }}>
+            <p className="note">
               Următoarele curățenii le programăm din {frequency.intervalDays} în {frequency.intervalDays} zile, în
               aceeași zi și la aceeași oră. Le poți muta oricând.
             </p>
@@ -597,41 +754,26 @@ function StepDetails({
   }
 
   return (
-    <>
-      <h1 className="title" style={{ marginTop: "var(--b4-space-6)" }}>
-        Unde venim?
-      </h1>
+    <FlowLayout
+      step={2}
+      quote={quote}
+      state={state}
+      settings={s}
+      action={() => (
+        <Button variant="primary" size="lg" loading={submitting} onClick={submit}>
+          Plătește {formatRon(quote.totalDue)}
+        </Button>
+      )}
+    >
+      <h1 className="step-title">Unde venim?</h1>
 
-      <section className="section" aria-label="Rezumat">
+      <section className="section mobile-only" aria-label="Rezumat">
         <div className="summary">
-          <p className="summary__when">{state.slotStart && formatWhen(state.slotStart)}</p>
-          <p className="small muted" style={{ margin: "var(--b4-space-1) 0 var(--b4-space-3)" }}>
+          <p className="summary__when capitalize">{state.slotStart && formatWhen(state.slotStart)}</p>
+          <p className="summary__meta">
             {service?.label}, {roomsLabel(state.rooms)}, durează {durationLabel(quote.durationMinutes)}
           </p>
-          {quote.lines.map((l) => (
-            <div className="summary__row" key={l.label}>
-              <span>{l.label}</span>
-              <span>{formatRon(l.amount)}</span>
-            </div>
-          ))}
-          {quote.discountPercent > 0 && (
-            <div className="summary__row summary__row--discount">
-              <span>Reducere {quote.discountPercent}%</span>
-              <span>−{formatRon(quote.listPrice - quote.sessionPrice)}</span>
-            </div>
-          )}
-          {quote.sessionsCharged > 1 && (
-            <div className="summary__row">
-              <span>
-                {quote.sessionsCharged} curățenii × {formatRon(quote.sessionPrice)}
-              </span>
-              <span />
-            </div>
-          )}
-          <div className="summary__row summary__row--total">
-            <span>De plată acum</span>
-            <span>{formatRon(quote.totalDue)}</span>
-          </div>
+          <SummaryLines quote={quote} />
         </div>
       </section>
 
@@ -656,7 +798,11 @@ function StepDetails({
         {err("area") && <p className="field-error">{err("area")}</p>}
       </section>
 
-      <section className="section fields" aria-label="Adresa">
+      <section className="section" aria-labelledby="h-address">
+        <h2 id="h-address" className="section__head">
+          Adresa
+        </h2>
+        <div className="fields fields--address">
         <TextField
           label="Strada și numărul"
           autoComplete="address-line1"
@@ -665,8 +811,7 @@ function StepDetails({
           error={err("street")}
         />
         <TextField
-          label="Bloc, scară, etaj, apartament"
-          hint="Opțional"
+          label="Bloc, scară, etaj, ap. (opțional)"
           autoComplete="address-line2"
           value={state.details}
           onValueChange={(details) => set({ details })}
@@ -679,12 +824,14 @@ function StepDetails({
           onChange={(e) => set({ accessNotes: e.target.value })}
           rows={2}
         />
+        </div>
       </section>
 
-      <section className="section fields" aria-labelledby="h-contact">
-        <h2 id="h-contact" className="section__head" style={{ marginBottom: 0 }}>
+      <section className="section" aria-labelledby="h-contact">
+        <h2 id="h-contact" className="section__head">
           Datele tale
         </h2>
+        <div className="fields fields--contact">
         <TextField
           label="Nume"
           autoComplete="name"
@@ -711,6 +858,7 @@ function StepDetails({
           onValueChange={(email) => set({ email })}
           error={err("email")}
         />
+        </div>
       </section>
 
       <section className="section">
@@ -718,7 +866,7 @@ function StepDetails({
           Poți anula gratuit cu cel puțin {s.cancellation.freeHoursBefore} de ore înainte. Mai târziu reținem{" "}
           {s.cancellation.lateFeePercent}% din prețul curățeniei, iar restul îți returnăm.
         </InlineAlert>
-        <div style={{ marginTop: "var(--b4-space-4)" }}>
+        <div className="terms">
           <Checkbox
             checked={state.acceptTerms}
             onCheckedChange={(acceptTerms) => set({ acceptTerms })}
@@ -731,7 +879,7 @@ function StepDetails({
           {err("acceptTerms") && <p className="field-error">{err("acceptTerms")}</p>}
         </div>
         {attempted && err("startsAt") && (
-          <p className="field-error" style={{ marginTop: "var(--b4-space-3)" }}>
+          <p className="field-error">
             {err("startsAt")}
           </p>
         )}
@@ -745,12 +893,7 @@ function StepDetails({
         </div>
       )}
 
-      <PriceBar quote={quote} settings={s}>
-        <Button variant="primary" size="lg" loading={submitting} onClick={submit}>
-          Plătește {formatRon(quote.totalDue)}
-        </Button>
-      </PriceBar>
-    </>
+    </FlowLayout>
   );
 }
 
@@ -776,8 +919,8 @@ function PriceBar({
         : `${hoursLabel(quote.hours)}, ${s.pricing.teamSize} oameni`;
 
   return (
-    <div className="pricebar">
-      <div className="shell pricebar__inner">
+    <div className="pricebar pricebar--mobile">
+      <div className="container pricebar__inner">
         <div className="pricebar__price" aria-live="polite">
           <span className="pricebar__amount">
             {quote ? (
@@ -804,12 +947,15 @@ function Confirmation({
   settings: BusinessSettings;
 }) {
   return (
-    <div className="shell done">
+    <div className="page">
+      <SiteHeader cta={false} />
+      <main className="container done">
+      <div className="done__card">
       <div className="done__icon">
         <CheckIcon width={32} height={32} />
       </div>
       <h1 className="title">Rezervarea e confirmată</h1>
-      <p className="lead">
+      <p className="lead done__lead">
         Venim {formatWhen(confirmation.startsAt)}.
         {!confirmation.demo && ` Ți-am trimis detaliile pe ${state.email}.`}
       </p>
@@ -834,10 +980,12 @@ function Confirmation({
         </div>
       </div>
       <div className="section">
-        <Button variant="secondary" size="lg" onClick={() => window.location.assign("/")}>
+        <a className="b4-button b4-button--secondary b4-button--lg" href="/">
           Înapoi la pagina principală
-        </Button>
+        </a>
       </div>
+      </div>
+      </main>
     </div>
   );
 }

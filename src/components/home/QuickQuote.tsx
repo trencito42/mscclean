@@ -1,6 +1,6 @@
 "use client";
 
-import { NumberTransition } from "@b4/react";
+import { NumberTransition, SegmentedControl } from "@b4/react";
 import { useEffect, useRef, useState } from "react";
 import { computeQuote, hoursLabel, recommendHours, roomsLabel } from "@/lib/pricing";
 import type { BusinessSettings } from "@/lib/settings";
@@ -30,7 +30,11 @@ export function QuickQuote({ settings: s }: { settings: BusinessSettings }) {
   }, []);
 
   return (
-    <div className="quick-quote">
+    <div className="quote-card">
+      <div className="quote-card__head">
+        <h2 className="quote-card__title">Calculează prețul</h2>
+        <p className="quote-card__sub">Fără cont, fără obligații.</p>
+      </div>
       <div className="panel">
         <Counter
           label="Camere"
@@ -42,38 +46,31 @@ export function QuickQuote({ settings: s }: { settings: BusinessSettings }) {
           onChange={setRooms}
         />
       </div>
-      <div className="chips" role="radiogroup" aria-label="Cât de murdar e" style={{ marginTop: "var(--b4-space-3)" }}>
-        {s.estimate.conditions.map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            role="radio"
-            aria-checked={conditionId === c.id}
-            className="chip"
-            onClick={() => setConditionId(c.id)}
-          >
-            {c.label}
-          </button>
-        ))}
-      </div>
+      <p className="quote-card__label">Cât de murdar e?</p>
+      <SegmentedControl
+        aria-label="Cât de murdar e"
+        className="quote-card__segmented"
+        items={s.estimate.conditions.map((c) => ({ value: c.id, label: c.label }))}
+        value={conditionId}
+        onValueChange={setConditionId}
+      />
 
-      <div className="quick-quote__price" aria-live="polite" ref={priceRef}>
-        <span className="quick-quote__amount">
+      <div className="quote-card__result" aria-live="polite" ref={priceRef}>
+        <span className="quote-card__amount">
           <NumberTransition value={quote.totalDue / 100} format={(n) => `${n.toLocaleString("ro-RO")} lei`} />
         </span>
+        <span className="quote-card__per">
+          {hoursLabel(hours)} · {s.pricing.teamSize} oameni · totul inclus
+        </span>
       </div>
-      <p className="muted" style={{ margin: "var(--b4-space-2) 0 0" }}>
-        Estimat {hoursLabel(hours)} cu {s.pricing.teamSize} oameni. Ajustezi orele la pasul următor.
-      </p>
 
-      <p style={{ margin: "var(--b4-space-5) 0 0" }}>
-        <a className="b4-button b4-button--primary b4-button--lg" href={href}>
-          Rezervă pentru {hoursLabel(hours)}
-        </a>
-      </p>
+      <a className="b4-button b4-button--primary b4-button--lg quote-card__cta" href={href}>
+        Rezervă pentru {hoursLabel(hours)}
+      </a>
+      <p className="quote-card__note">Ajustezi orele și adaugi extra la pasul următor.</p>
 
-      <div className="pricebar" data-hidden={priceVisible} inert={priceVisible}>
-        <div className="shell pricebar__inner">
+      <div className="pricebar pricebar--mobile" data-hidden={priceVisible} inert={priceVisible}>
+        <div className="container pricebar__inner">
           <div className="pricebar__price">
             <span className="pricebar__amount">
               <NumberTransition value={quote.totalDue / 100} format={(n) => `${n.toLocaleString("ro-RO")} lei`} />
