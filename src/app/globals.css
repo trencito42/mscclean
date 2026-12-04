@@ -532,6 +532,14 @@ a.b4-button {
   font-variant-numeric: tabular-nums;
 }
 
+/* Butonul dezactivat (la minim/maxim) își păstrează cercul întreg și doar
+   semnul se estompează. Cu tot butonul la 50% cercul dispărea în fundal și
+   grupul − 0 + părea strâmb, cu cifra mutată spre stânga. */
+.counter__controls .b4-icon-button:disabled {
+  opacity: 1;
+  color: var(--b4-text-disabled);
+}
+
 /* Cifra stă exact la mijlocul butoanelor: tăiem spațiul de deasupra
    majusculelor și de sub linia de bază (Allo are spații inegale). */
 .counter__value .b4-text-transition__item {
@@ -1712,17 +1720,6 @@ a.b4-button {
   font-weight: var(--b4-weight-semibold);
   justify-content: space-between;
   flex-direction: row-reverse;
-}
-
-/* Închiderea animată: înălțimea rămâne pe variabila Base UI până la
-   data-ending-style. În b4 panoul trecea direct pe 0 de la auto și sărea. */
-.b4-accordion__panel {
-  height: var(--accordion-panel-height);
-}
-
-.b4-accordion__panel[data-starting-style],
-.b4-accordion__panel[data-ending-style] {
-  height: 0;
 }
 
 .faq .b4-accordion__content {
