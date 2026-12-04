@@ -1,0 +1,39 @@
+.b4-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--b4-space-2);
+  font-family: var(--b4-font-sans);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 2px;
+  /* Omit `color` — instant token swap when Studio changes `data-b4-theme`. */
+  transition: text-decoration-color var(--b4-duration-fast) var(--b4-ease-standard);
+}
+
+.b4-link:focus-visible {
+  outline: var(--b4-focus-ring-width) solid var(--b4-focus-ring-color);
+  outline-offset: 2px;
+  border-radius: var(--b4-radius-xs);
+}
+
+.b4-link--accent {
+  color: var(--b4-accent-text);
+}
+.b4-link--accent:hover {
+  text-decoration-color: currentColor;
+}
+
+.b4-link--neutral {
+  color: var(--b4-text-primary);
+  text-decoration-color: var(--b4-border-strong);
+}
+.b4-link--neutral:hover {
+  text-decoration-color: currentColor;
+}
+
+.b4-link__icon {
+  display: inline-flex;
+  width: 12px;
+  height: 12px;
+  align-self: center;
+}

@@ -1,0 +1,143 @@
+/*
+  B4 ColorPicker.
+
+  This is the one component whose colours are NOT theme colours, and the
+  distinction matters: the saturation/value area and the hue track are
+  the *data* the user is picking from. They are calibrated physical
+  values — a hue track that started at "B4 accent blue" would not be a
+  colour picker, it would be a swatch list. So the literals below are
+  exempt from the token rule by an explicit, written exemption rather
+  than by an oversight.
+
+  What IS theme-driven stays theme-driven: the trigger, the panel, the
+  border and the focus ring all read real tokens, and the only other
+  literals are the thumb's own ring, which has to stay visible against
+  ANY colour the user picks — including pure white and pure black —
+  so it cannot follow the theme either.
+*/
+
+.b4-color-picker__trigger {
+  gap: var(--b4-control-gap);
+  font-variant-numeric: tabular-nums;
+}
+
+.b4-color-picker__swatch {
+  box-sizing: border-box;
+  inline-size: var(--b4-space-8);
+  block-size: var(--b4-space-8);
+  border-radius: var(--b4-radius-sm);
+  border: var(--b4-size-pixel) solid var(--b4-border-strong);
+  flex-shrink: 0;
+}
+
+.b4-color-picker__trigger .b4-select__value {
+  flex: 1;
+}
+
+.b4-color-picker__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--b4-space-3);
+  inline-size: min(
+    calc(var(--b4-space-16) + var(--b4-space-15)),
+    calc(var(--available-width, 100vw) - 2 * var(--b4-space-7))
+  );
+  font-family: var(--b4-font-sans);
+}
+
+.b4-color-picker__area {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  border-radius: var(--b4-radius-md);
+  touch-action: none;
+  overflow: hidden;
+}
+
+.b4-color-picker__area-white {
+  position: absolute;
+  inset: 0;
+  /* b4-audit-allow: the saturation axis is the picker's own data, not a theme color */
+  background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0));
+}
+
+.b4-color-picker__area-black {
+  position: absolute;
+  inset: 0;
+  /* b4-audit-allow: the value axis is the picker's own data, not a theme color */
+  background: linear-gradient(to top, #000, rgba(0, 0, 0, 0));
+}
+
+.b4-color-picker__area-thumb {
+  position: absolute;
+  inline-size: var(--b4-space-7);
+  block-size: var(--b4-space-7);
+  border-radius: var(--b4-radius-full);
+  /* b4-audit-allow: the thumb's ring must stay visible against any picked colour */
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+  transform: translate(-50%, -50%);
+  outline: none;
+  cursor: pointer;
+}
+
+.b4-color-picker__area-thumb:focus-visible {
+  /* b4-audit-allow: the thumb's ring must stay visible against any picked colour */
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 0 0 3px var(--b4-focus-ring-color);
+}
+
+.b4-color-picker__hue-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--b4-control-height-sm);
+  touch-action: pan-y;
+}
+
+.b4-color-picker__hue-track {
+  position: relative;
+  width: 100%;
+  block-size: var(--b4-space-5);
+  border-radius: var(--b4-radius-full);
+  /* b4-audit-allow: the hue spectrum is the picker's own data, not a theme color */
+  background: linear-gradient(
+    to right,
+    #ff0000,
+    #ffff00,
+    #00ff00,
+    #00ffff,
+    #0000ff,
+    #ff00ff,
+    #ff0000
+  );
+}
+
+.b4-color-picker__hue-thumb {
+  inline-size: var(--b4-space-8);
+  block-size: var(--b4-space-8);
+  border-radius: var(--b4-radius-full);
+  /* b4-audit-allow: the thumb's ring must stay visible against any picked colour */
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+  outline: none;
+  cursor: pointer;
+}
+
+.b4-color-picker__hue-thumb:has(input:focus-visible) {
+  /* b4-audit-allow: the thumb's ring must stay visible against any picked colour */
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 0 0 3px var(--b4-focus-ring-color);
+}
+
+.b4-color-picker__hex-field {
+  width: 100%;
+}
+
+@media (pointer: coarse) {
+  .b4-color-picker__hue-control {
+    min-block-size: var(--b4-hit-target-min);
+  }
+}

@@ -1,0 +1,73 @@
+.b4-segmented-control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--b4-space-1);
+  padding: var(--b4-space-2);
+  background-color: var(--b4-control-bg);
+  border-radius: var(--b4-control-radius);
+}
+
+.b4-segmented-control__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--b4-control-height) - var(--b4-space-4));
+  padding: 0 var(--b4-control-padding-x);
+  border: none;
+  background-color: transparent;
+  border-radius: var(--b4-control-radius);
+  font-family: var(--b4-font-sans);
+  font-size: var(--b4-text-base);
+  font-weight: var(--b4-weight-medium);
+  color: var(--b4-text-secondary);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  /* Do not transition `color` — theme token swaps on <html> would otherwise
+     leave mid-animation contrast (caught by Studio porcelain axe after theme click). */
+}
+
+.b4-segmented-control--sm .b4-segmented-control__item {
+  height: calc(var(--b4-control-height-sm) - var(--b4-space-4));
+  font-size: var(--b4-text-sm);
+}
+
+.b4-segmented-control--lg .b4-segmented-control__item {
+  height: calc(var(--b4-control-height-lg) - var(--b4-space-4));
+  font-size: var(--b4-text-md);
+}
+
+.b4-segmented-control__item:focus-visible {
+  outline: var(--b4-focus-ring-width) solid var(--b4-focus-ring-color);
+  outline-offset: var(--b4-focus-ring-offset);
+}
+
+.b4-segmented-control__item:hover:not([data-disabled]) {
+  color: var(--b4-text-primary);
+}
+
+.b4-segmented-control__item[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.b4-segmented-control__item[data-pressed],
+.b4-segmented-control__item[data-pressed]:hover:not([data-disabled]) {
+  color: var(--b4-control-fg-selected);
+}
+
+/* The traveling capsule — a soft, substantial selected surface, not a thin
+   underline. Sits behind the label (z-index via source order + position). */
+.b4-segmented-control__indicator {
+  position: absolute;
+  inset: 0;
+  background-color: var(--b4-control-bg-selected);
+  border-radius: var(--b4-control-radius);
+  z-index: 0;
+}
+
+.b4-segmented-control__label {
+  position: relative;
+  z-index: 1;
+}

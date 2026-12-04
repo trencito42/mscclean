@@ -1,0 +1,84 @@
+.b4-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--b4-space-8);
+  padding: var(--b4-space-6);
+  font-family: var(--b4-font-sans);
+}
+
+.b4-sidebar__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--b4-space-2);
+}
+
+.b4-sidebar__section-label {
+  margin: 0 0 var(--b4-space-2);
+  padding: 0 var(--b4-space-5);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--b4-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.b4-sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--b4-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.b4-sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: var(--b4-space-5);
+  width: 100%;
+  padding: var(--b4-space-4) var(--b4-space-5);
+  border: none;
+  border-radius: var(--b4-radius-md);
+  background: none;
+  color: var(--b4-control-fg);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.b4-sidebar__item:hover {
+  background-color: var(--b4-control-bg-hover);
+}
+
+.b4-sidebar__item:focus-visible {
+  outline: 2px solid var(--b4-accent-500);
+  outline-offset: -2px;
+}
+
+.b4-sidebar__item--active {
+  background-color: var(--b4-control-bg-selected);
+  color: var(--b4-control-fg-selected);
+}
+
+.b4-sidebar__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+
+.b4-sidebar__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .b4-sidebar__item {
+    min-height: var(--b4-hit-target-min);
+    font-size: var(--b4-text-sm);
+  }
+}

@@ -1,0 +1,118 @@
+.b4-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--b4-control-height);
+  height: var(--b4-control-height);
+  border: none;
+  border-radius: var(--b4-control-radius);
+  cursor: pointer;
+  transition:
+    background-color var(--b4-duration-fast) var(--b4-ease-standard),
+    color var(--b4-duration-fast) var(--b4-ease-standard),
+    opacity var(--b4-duration-fast) var(--b4-ease-standard);
+}
+
+.b4-icon-button--sm {
+  width: var(--b4-control-height-sm);
+  height: var(--b4-control-height-sm);
+}
+
+.b4-icon-button--lg {
+  width: var(--b4-control-height-lg);
+  height: var(--b4-control-height-lg);
+}
+
+.b4-icon-button:focus-visible {
+  outline: var(--b4-focus-ring-width) solid var(--b4-focus-ring-color);
+  outline-offset: var(--b4-focus-ring-offset);
+}
+
+.b4-icon-button:disabled,
+.b4-icon-button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.b4-icon-button__icon {
+  display: inline-flex;
+  width: var(--b4-space-8);
+  height: var(--b4-space-8);
+}
+
+.b4-icon-button--sm .b4-icon-button__icon {
+  width: var(--b4-space-7);
+  height: var(--b4-space-7);
+}
+
+.b4-icon-button--lg .b4-icon-button__icon {
+  width: var(--b4-space-9);
+  height: var(--b4-space-9);
+}
+
+.b4-icon-button--primary {
+  background-color: var(--b4-accent);
+  color: var(--b4-text-on-accent);
+}
+.b4-icon-button--primary:hover:not(:disabled) {
+  background-color: var(--b4-accent-hover);
+}
+.b4-icon-button--primary:active:not(:disabled) {
+  background-color: var(--b4-accent-active);
+}
+
+.b4-icon-button--secondary {
+  background-color: var(--b4-control-bg);
+  color: var(--b4-text-primary);
+}
+.b4-icon-button--secondary:hover:not(:disabled) {
+  background-color: var(--b4-control-bg-hover);
+}
+.b4-icon-button--secondary:active:not(:disabled) {
+  background-color: var(--b4-control-bg-active);
+}
+
+.b4-icon-button--ghost {
+  background-color: transparent;
+  color: var(--b4-text-secondary);
+}
+.b4-icon-button--ghost:hover:not(:disabled) {
+  background-color: var(--b4-control-bg);
+  color: var(--b4-text-primary);
+}
+.b4-icon-button--ghost:active:not(:disabled) {
+  background-color: var(--b4-control-bg-hover);
+}
+
+.b4-icon-button--destructive {
+  background-color: var(--b4-danger);
+  color: var(--b4-text-on-accent);
+}
+.b4-icon-button--destructive:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.b4-icon-button--destructive:active:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.b4-icon-button__spinner {
+  width: var(--b4-space-7);
+  height: var(--b4-space-7);
+  border-radius: 50%;
+  border: var(--b4-space-1) solid currentColor;
+  border-right-color: transparent;
+  opacity: 0.85;
+  animation: b4-icon-button-spin 0.7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .b4-icon-button__spinner {
+    animation-duration: 1.4s;
+  }
+}
+
+@keyframes b4-icon-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@b4/tokens",
+  "version": "0.0.1",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./css": {
+      "types": "./dist/css.d.ts",
+      "import": "./dist/b4-tokens.css"
+    },
+    "./css/graphite": {
+      "types": "./dist/css.d.ts",
+      "import": "./dist/theme-graphite.css"
+    },
+    "./css/porcelain": {
+      "types": "./dist/css.d.ts",
+      "import": "./dist/theme-porcelain.css"
+    }
+  }
+}

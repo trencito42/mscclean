@@ -1,0 +1,130 @@
+/*
+  B4 Graphite — dark, tactile, sculptural controls on graphite/charcoal surfaces.
+  Applied via [data-b4-theme="graphite"] on a root element (e.g. <html>).
+  Semantic names only — components must never read a raw palette step.
+*/
+
+[data-b4-theme="graphite"] {
+  color-scheme: dark;
+
+  /* ---- raw palette steps (graphite is blue-tinted neutral, never pure black) ---- */
+  --b4-gray-50: #0a0b0d;
+  --b4-gray-100: #121318;
+  --b4-gray-150: #171922;
+  --b4-gray-200: #1d1f29;
+  --b4-gray-250: #242632;
+  --b4-gray-300: #2c2f3d;
+  --b4-gray-400: #3a3d4e;
+  --b4-gray-500: #4c4f62;
+  --b4-gray-600: #6b6e82;
+  --b4-gray-700: #9496a6;
+  --b4-gray-800: #c3c5d1;
+  --b4-gray-900: #e8e9ee;
+  --b4-gray-950: #f7f7fa;
+
+  /* accent-500 (the default, used as white-on-accent button fill) is tuned
+     to >= 4.5:1 contrast against white text, not just "looks right" — see
+     the e2e/button.spec.ts axe check. accent-400 stays at 68% lightness
+     for its OWN purpose below (--b4-accent-text: light accent text/icons
+     on a dark surface, e.g. Badge — needs to be lighter than 500, 5.99:1
+     against --b4-surface-2). --b4-accent-hover-fill is a separate value,
+     NOT an alias of accent-400: Button/IconButton's :hover keeps the same
+     white label as the resting state (white-on-fill, same >= 4.5:1 floor
+     as accent-500), which is the opposite direction from accent-400's
+     text-on-dark-surface requirement — the two can't share one token.
+     This was a real bug: --b4-accent-hover used to alias accent-400
+     directly, giving Button's hover state 2.92:1 contrast (a WCAG AA
+     failure), caught by e2e/toast.spec.ts's axe scan running immediately
+     after a primary-Button click, with the cursor still resting on it so
+     :hover's own background is what gets checked. 55% keeps a visible
+     "lighter on hover" cue against the 50% resting color while holding
+     4.85:1. */
+  --b4-accent-h: 221;
+  --b4-accent-s: 83%;
+  --b4-accent-400: hsl(var(--b4-accent-h) var(--b4-accent-s) 68%);
+  --b4-accent-500: hsl(var(--b4-accent-h) var(--b4-accent-s) 50%);
+  --b4-accent-600: hsl(var(--b4-accent-h) var(--b4-accent-s) 42%);
+  --b4-accent-hover-fill: hsl(var(--b4-accent-h) var(--b4-accent-s) 55%);
+
+  /* ---- surfaces (elevation by lightness, not borders/shadows) ---- */
+  --b4-surface-canvas: var(--b4-gray-50);
+  --b4-surface-1: var(--b4-gray-100);
+  --b4-surface-2: var(--b4-gray-150);
+  --b4-surface-3: var(--b4-gray-200);
+  --b4-surface-overlay: var(--b4-gray-250);
+
+  /* ---- the "lit from above" edge ----
+     A one-pixel inner highlight along the top of a raised control. It is
+     a light source, not a colour, so its strength depends on what it is
+     laid over: on a dark surface a faint white edge reads as a soft
+     specular line, which is all the graphite palette needs. */
+  --b4-surface-highlight: rgba(255, 255, 255, 0.05);
+
+  /* ---- text ---- */
+  --b4-text-primary: var(--b4-gray-950);
+  --b4-text-secondary: var(--b4-gray-800);
+  --b4-text-tertiary: var(--b4-gray-700);
+  --b4-text-disabled: var(--b4-gray-500);
+  --b4-text-inverse: var(--b4-gray-100);
+  --b4-text-on-accent: #ffffff;
+
+  /* ---- borders ---- */
+  --b4-border-subtle: var(--b4-gray-250);
+  --b4-border-default: var(--b4-gray-300);
+  --b4-border-strong: var(--b4-gray-400);
+
+  /* ---- accent (interactive brand color) ---- */
+  --b4-accent: var(--b4-accent-500);
+  --b4-accent-hover: var(--b4-accent-hover-fill);
+  --b4-accent-active: var(--b4-accent-600);
+  --b4-accent-subtle-bg: color-mix(in srgb, var(--b4-accent-500) 16%, var(--b4-surface-2));
+  /* --b4-accent (accent-500) is tuned for white-on-fill contrast, not
+     text-on-tinted-surface — same class of problem as --b4-danger-text.
+     --b4-accent-400 (lighter) is the safe value for accent text/icons on
+     a dark surface, e.g. Badge's accent tone. */
+  --b4-accent-text: var(--b4-accent-400);
+
+  /* ---- controls: the "soft substantial selected surface" ---- */
+  --b4-control-bg: var(--b4-gray-200);
+  --b4-control-bg-hover: var(--b4-gray-250);
+  --b4-control-bg-active: var(--b4-gray-300);
+  --b4-control-bg-selected: var(--b4-gray-400);
+  --b4-control-fg: var(--b4-text-secondary);
+  --b4-control-fg-selected: var(--b4-text-primary);
+  --b4-control-indicator-bg: var(--b4-gray-500);
+
+  /* ---- status ---- */
+  --b4-success: #34d399;
+  --b4-success-bg: color-mix(in srgb, #34d399 14%, var(--b4-surface-2));
+  --b4-warning: #fbbf24;
+  --b4-warning-bg: color-mix(in srgb, #fbbf24 14%, var(--b4-surface-2));
+  /* #dc2626, not the lighter #f87171: white-on-danger needs >= 4.5:1 contrast
+     (WCAG AA) for the destructive Button variant — caught by the Playwright
+     + axe-core check in e2e/button.spec.ts. */
+  --b4-danger: #dc2626;
+  --b4-danger-bg: color-mix(in srgb, #dc2626 16%, var(--b4-surface-2));
+  /* --b4-danger (dc2626) fails AA as *text* on a dark surface/tint (~3.2:1) —
+     it was tuned for white-on-solid-fill contrast, a different pairing.
+     --b4-danger-text is the lighter value for danger text/icons on dark
+     surfaces (e.g. Badge's danger tone). See HANDOFF.md's token-pairing
+     gotcha. */
+  --b4-danger-text: #f87171;
+  --b4-info: #60a5fa;
+  --b4-info-bg: color-mix(in srgb, #60a5fa 14%, var(--b4-surface-2));
+
+  /* ---- focus ---- */
+  --b4-focus-ring-color: var(--b4-accent-400);
+
+  /* ---- shadow (used sparingly — only where a surface truly lifts) ---- */
+  --b4-shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.32);
+  --b4-shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* contrast="high" — same structure, wider separation, for accessibility */
+[data-b4-theme="graphite"][data-b4-contrast="high"] {
+  --b4-text-secondary: var(--b4-gray-900);
+  --b4-text-tertiary: var(--b4-gray-800);
+  --b4-border-default: var(--b4-gray-500);
+  --b4-border-strong: var(--b4-gray-600);
+  --b4-control-bg-selected: var(--b4-gray-500);
+}

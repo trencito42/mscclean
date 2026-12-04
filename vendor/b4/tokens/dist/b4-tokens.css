@@ -1,0 +1,453 @@
+/*
+  B4 primitive tokens — theme-independent scales.
+  Semantic tokens (color, surfaces) live in theme-graphite.css / theme-porcelain.css.
+  Density/radius/contrast/motion are independent modifier axes applied via
+  data attributes on a theme root element, so they never fragment per-component
+  behavior — every component reads the same variable names.
+*/
+
+:root {
+  /* Shared floating-surface constraints: keep long menus scrollable and
+     lifted above ordinary content; reused by future overlay components. */
+  --b4-popup-max-height: 320px;
+  --b4-z-popup: 1000;
+  /* ---- scrims ----
+     The dimming layer behind a modal or a drawer. It is deliberately
+     theme-independent: a scrim is not a surface, it is a translucent
+     black that darkens whatever it sits on, and it must read the same way
+     over Graphite's dark canvas and Porcelain's light one. Two strengths
+     exist because the two uses are different — a modal backdrop only has
+     to push the page back one step, while the app-shell's mobile drawer
+     also carries a blur and therefore needs more separation to keep the
+     content underneath legible. */
+  --b4-scrim: rgba(0, 0, 0, 0.4);
+  --b4-scrim-strong: rgba(0, 0, 0, 0.5);
+  /* Keep precision controls touchable even when the visible handle is small. */
+  --b4-hit-target-min: 44px;
+  /* Shared control strokes and the one-pixel accessibility clipping box.
+     These preserve existing geometry while removing per-component literals. */
+  --b4-stroke-width-control: 1.5px;
+  --b4-size-pixel: 1px;
+  /* ---- spacing (4px grid) ---- */
+  --b4-space-0: 0px;
+  --b4-space-1: 2px;
+  --b4-space-2: 4px;
+  --b4-space-3: 6px;
+  --b4-space-4: 8px;
+  --b4-space-5: 10px;
+  --b4-space-6: 12px;
+  --b4-space-7: 16px;
+  --b4-space-8: 20px;
+  --b4-space-9: 24px;
+  --b4-space-10: 32px;
+  --b4-space-11: 40px;
+  --b4-space-12: 48px;
+  --b4-space-13: 64px;
+  --b4-space-14: 80px;
+  --b4-space-15: 96px;
+  --b4-space-16: 128px;
+
+  /* ---- radius (controls favor capsule/full; cards favor md) ---- */
+  --b4-radius-xs: 4px;
+  --b4-radius-sm: 6px;
+  --b4-radius-md: 10px;
+  --b4-radius-lg: 14px;
+  --b4-radius-xl: 20px;
+  --b4-radius-full: 999px;
+
+  /* ---- typography ----
+     System font stack only — no embedded/bundled typeface. A prior
+     session committed the commercial Graphik typeface (binary .woff2 +
+     base64-embedded) with no verifiable license for this repo's use;
+     reverted in favor of each platform's own native UI font, which
+     needs no license and never requires a network/font-load round trip. */
+  --b4-font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --b4-font-mono:
+    ui-monospace, "SF Mono", "Cascadia Code", "Segoe UI Mono", Menlo,
+    Consolas, monospace;
+
+  --b4-text-2xs: 11px;
+  --b4-text-xs: 12px;
+  --b4-text-sm: 13px;
+  --b4-text-base: 14px;
+  --b4-text-md: 15px;
+  --b4-text-lg: 17px;
+  --b4-text-xl: 20px;
+  --b4-text-2xl: 24px;
+  --b4-text-3xl: 30px;
+  --b4-text-4xl: 38px;
+  --b4-text-5xl: 48px;
+
+  --b4-leading-tight: 1.1;
+  --b4-leading-snug: 1.25;
+  --b4-leading-normal: 1.5;
+  --b4-leading-relaxed: 1.65;
+
+  --b4-weight-regular: 400;
+  --b4-weight-medium: 500;
+  --b4-weight-semibold: 600;
+  --b4-weight-bold: 700;
+
+  --b4-tracking-tight: -0.015em;
+  --b4-tracking-normal: 0em;
+  --b4-tracking-wide: 0.02em;
+
+  /* ---- elevation (z-index) ---- */
+  --b4-z-base: 0;
+  --b4-z-raised: 10;
+  --b4-z-sticky: 100;
+  --b4-z-overlay: 1000;
+  --b4-z-popover: 1100;
+  --b4-z-modal: 1200;
+  --b4-z-toast: 1300;
+  --b4-z-tooltip: 1400;
+
+  /* ---- focus ring geometry (color comes from theme) ---- */
+  --b4-focus-ring-width: 2px;
+  --b4-focus-ring-offset: 2px;
+
+  /* ---- motion: durations ---- */
+  --b4-duration-instant: 80ms;
+  --b4-duration-fast: 140ms;
+  --b4-duration-base: 220ms;
+  --b4-duration-slow: 360ms;
+  --b4-duration-slower: 520ms;
+  /* The rotation period of a loading spinner. It lives here, with the
+     other durations, precisely so that reduced motion can stop it: an
+     infinite rotation is the one animation that never settles on its
+     own, so leaving it on a raw literal would keep it spinning for
+     users who asked for it to stop. */
+  --b4-duration-spinner: 750ms;
+
+  /* ---- motion: CSS easing curves (JS spring presets live in @b4/motion) ---- */
+  --b4-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --b4-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --b4-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --b4-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- density axis (default: comfortable) ---- */
+  --b4-control-height: 40px;
+  --b4-control-height-sm: 32px;
+  --b4-control-height-lg: 48px;
+  --b4-control-padding-x: var(--b4-space-7);
+  --b4-control-gap: var(--b4-space-4);
+
+  /* ---- radius axis (default) ---- */
+  --b4-control-radius: var(--b4-radius-full);
+  --b4-surface-radius: var(--b4-radius-lg);
+
+  /* ---- motion axis (default: full motion; see prefers-reduced-motion below) ---- */
+  --b4-motion-scale: 1;
+}
+
+/* density="compact" */
+:root[data-b4-density="compact"] {
+  --b4-control-height: 32px;
+  --b4-control-height-sm: 28px;
+  --b4-control-height-lg: 40px;
+  --b4-control-padding-x: var(--b4-space-6);
+  --b4-control-gap: var(--b4-space-3);
+}
+
+/* density="spacious" */
+:root[data-b4-density="spacious"] {
+  --b4-control-height: 48px;
+  --b4-control-height-sm: 40px;
+  --b4-control-height-lg: 56px;
+  --b4-control-padding-x: var(--b4-space-8);
+  --b4-control-gap: var(--b4-space-5);
+}
+
+/* radius="tight" — still never a sharp rectangle on primary controls */
+:root[data-b4-radius="tight"] {
+  --b4-control-radius: var(--b4-radius-md);
+  --b4-surface-radius: var(--b4-radius-md);
+}
+
+/* radius="round" — maximum roundness, capsule everywhere it fits */
+:root[data-b4-radius="round"] {
+  --b4-control-radius: var(--b4-radius-full);
+  --b4-surface-radius: var(--b4-radius-xl);
+}
+
+/* motion="reduced" — explicit opt-in, independent of OS setting */
+:root[data-b4-motion="reduced"] {
+  --b4-motion-scale: 0;
+  --b4-duration-instant: 0ms;
+  --b4-duration-fast: 0ms;
+  --b4-duration-base: 0ms;
+  --b4-duration-slow: 0ms;
+  --b4-duration-slower: 0ms;
+  --b4-duration-spinner: 0ms;
+}
+
+/* motion="full" forces motion on even if OS requests reduced (rare; explicit) */
+:root[data-b4-motion="full"] {
+  --b4-motion-scale: 1;
+}
+
+/* OS-level reduced motion is the default unless the user explicitly overrides
+   it with data-b4-motion="full" above (CSS source order handles the override
+   because the attribute selector is more specific in practice — components
+   must also read --b4-motion-scale in JS via useReducedMotion(), this is the
+   CSS-only half of the contract). */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-b4-motion="full"]) {
+    --b4-motion-scale: 0;
+    --b4-duration-instant: 0ms;
+    --b4-duration-fast: 0ms;
+    --b4-duration-base: 0ms;
+    --b4-duration-slow: 0ms;
+    --b4-duration-slower: 0ms;
+    --b4-duration-spinner: 0ms;
+  }
+}
+
+/*
+  B4 Graphite — dark, tactile, sculptural controls on graphite/charcoal surfaces.
+  Applied via [data-b4-theme="graphite"] on a root element (e.g. <html>).
+  Semantic names only — components must never read a raw palette step.
+*/
+
+[data-b4-theme="graphite"] {
+  color-scheme: dark;
+
+  /* ---- raw palette steps (graphite is blue-tinted neutral, never pure black) ---- */
+  --b4-gray-50: #0a0b0d;
+  --b4-gray-100: #121318;
+  --b4-gray-150: #171922;
+  --b4-gray-200: #1d1f29;
+  --b4-gray-250: #242632;
+  --b4-gray-300: #2c2f3d;
+  --b4-gray-400: #3a3d4e;
+  --b4-gray-500: #4c4f62;
+  --b4-gray-600: #6b6e82;
+  --b4-gray-700: #9496a6;
+  --b4-gray-800: #c3c5d1;
+  --b4-gray-900: #e8e9ee;
+  --b4-gray-950: #f7f7fa;
+
+  /* accent-500 (the default, used as white-on-accent button fill) is tuned
+     to >= 4.5:1 contrast against white text, not just "looks right" — see
+     the e2e/button.spec.ts axe check. accent-400 stays at 68% lightness
+     for its OWN purpose below (--b4-accent-text: light accent text/icons
+     on a dark surface, e.g. Badge — needs to be lighter than 500, 5.99:1
+     against --b4-surface-2). --b4-accent-hover-fill is a separate value,
+     NOT an alias of accent-400: Button/IconButton's :hover keeps the same
+     white label as the resting state (white-on-fill, same >= 4.5:1 floor
+     as accent-500), which is the opposite direction from accent-400's
+     text-on-dark-surface requirement — the two can't share one token.
+     This was a real bug: --b4-accent-hover used to alias accent-400
+     directly, giving Button's hover state 2.92:1 contrast (a WCAG AA
+     failure), caught by e2e/toast.spec.ts's axe scan running immediately
+     after a primary-Button click, with the cursor still resting on it so
+     :hover's own background is what gets checked. 55% keeps a visible
+     "lighter on hover" cue against the 50% resting color while holding
+     4.85:1. */
+  --b4-accent-h: 221;
+  --b4-accent-s: 83%;
+  --b4-accent-400: hsl(var(--b4-accent-h) var(--b4-accent-s) 68%);
+  --b4-accent-500: hsl(var(--b4-accent-h) var(--b4-accent-s) 50%);
+  --b4-accent-600: hsl(var(--b4-accent-h) var(--b4-accent-s) 42%);
+  --b4-accent-hover-fill: hsl(var(--b4-accent-h) var(--b4-accent-s) 55%);
+
+  /* ---- surfaces (elevation by lightness, not borders/shadows) ---- */
+  --b4-surface-canvas: var(--b4-gray-50);
+  --b4-surface-1: var(--b4-gray-100);
+  --b4-surface-2: var(--b4-gray-150);
+  --b4-surface-3: var(--b4-gray-200);
+  --b4-surface-overlay: var(--b4-gray-250);
+
+  /* ---- the "lit from above" edge ----
+     A one-pixel inner highlight along the top of a raised control. It is
+     a light source, not a colour, so its strength depends on what it is
+     laid over: on a dark surface a faint white edge reads as a soft
+     specular line, which is all the graphite palette needs. */
+  --b4-surface-highlight: rgba(255, 255, 255, 0.05);
+
+  /* ---- text ---- */
+  --b4-text-primary: var(--b4-gray-950);
+  --b4-text-secondary: var(--b4-gray-800);
+  --b4-text-tertiary: var(--b4-gray-700);
+  --b4-text-disabled: var(--b4-gray-500);
+  --b4-text-inverse: var(--b4-gray-100);
+  --b4-text-on-accent: #ffffff;
+
+  /* ---- borders ---- */
+  --b4-border-subtle: var(--b4-gray-250);
+  --b4-border-default: var(--b4-gray-300);
+  --b4-border-strong: var(--b4-gray-400);
+
+  /* ---- accent (interactive brand color) ---- */
+  --b4-accent: var(--b4-accent-500);
+  --b4-accent-hover: var(--b4-accent-hover-fill);
+  --b4-accent-active: var(--b4-accent-600);
+  --b4-accent-subtle-bg: color-mix(in srgb, var(--b4-accent-500) 16%, var(--b4-surface-2));
+  /* --b4-accent (accent-500) is tuned for white-on-fill contrast, not
+     text-on-tinted-surface — same class of problem as --b4-danger-text.
+     --b4-accent-400 (lighter) is the safe value for accent text/icons on
+     a dark surface, e.g. Badge's accent tone. */
+  --b4-accent-text: var(--b4-accent-400);
+
+  /* ---- controls: the "soft substantial selected surface" ---- */
+  --b4-control-bg: var(--b4-gray-200);
+  --b4-control-bg-hover: var(--b4-gray-250);
+  --b4-control-bg-active: var(--b4-gray-300);
+  --b4-control-bg-selected: var(--b4-gray-400);
+  --b4-control-fg: var(--b4-text-secondary);
+  --b4-control-fg-selected: var(--b4-text-primary);
+  --b4-control-indicator-bg: var(--b4-gray-500);
+
+  /* ---- status ---- */
+  --b4-success: #34d399;
+  --b4-success-bg: color-mix(in srgb, #34d399 14%, var(--b4-surface-2));
+  --b4-warning: #fbbf24;
+  --b4-warning-bg: color-mix(in srgb, #fbbf24 14%, var(--b4-surface-2));
+  /* #dc2626, not the lighter #f87171: white-on-danger needs >= 4.5:1 contrast
+     (WCAG AA) for the destructive Button variant — caught by the Playwright
+     + axe-core check in e2e/button.spec.ts. */
+  --b4-danger: #dc2626;
+  --b4-danger-bg: color-mix(in srgb, #dc2626 16%, var(--b4-surface-2));
+  /* --b4-danger (dc2626) fails AA as *text* on a dark surface/tint (~3.2:1) —
+     it was tuned for white-on-solid-fill contrast, a different pairing.
+     --b4-danger-text is the lighter value for danger text/icons on dark
+     surfaces (e.g. Badge's danger tone). See HANDOFF.md's token-pairing
+     gotcha. */
+  --b4-danger-text: #f87171;
+  --b4-info: #60a5fa;
+  --b4-info-bg: color-mix(in srgb, #60a5fa 14%, var(--b4-surface-2));
+
+  /* ---- focus ---- */
+  --b4-focus-ring-color: var(--b4-accent-400);
+
+  /* ---- shadow (used sparingly — only where a surface truly lifts) ---- */
+  --b4-shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.32);
+  --b4-shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* contrast="high" — same structure, wider separation, for accessibility */
+[data-b4-theme="graphite"][data-b4-contrast="high"] {
+  --b4-text-secondary: var(--b4-gray-900);
+  --b4-text-tertiary: var(--b4-gray-800);
+  --b4-border-default: var(--b4-gray-500);
+  --b4-border-strong: var(--b4-gray-600);
+  --b4-control-bg-selected: var(--b4-gray-500);
+}
+
+/*
+  B4 Porcelain — light, near-white/warm-neutral surfaces, refined layering.
+  Applied via [data-b4-theme="porcelain"] on a root element. Same semantic
+  token names as Graphite — every component behaves identically across themes.
+*/
+
+[data-b4-theme="porcelain"] {
+  color-scheme: light;
+
+  /* ---- raw palette steps (warm neutral, never stark white) ---- */
+  --b4-gray-50: #fbfaf8;
+  --b4-gray-100: #f5f3f0;
+  --b4-gray-150: #efece8;
+  --b4-gray-200: #e7e3dd;
+  --b4-gray-250: #dcd7cf;
+  --b4-gray-300: #cbc5ba;
+  --b4-gray-400: #ada59a;
+  --b4-gray-500: #8a8174;
+  --b4-gray-600: #6b6356;
+  --b4-gray-700: #4c463c;
+  --b4-gray-800: #332f28;
+  --b4-gray-900: #1e1b16;
+  --b4-gray-950: #121009;
+
+  --b4-accent-h: 221;
+  --b4-accent-s: 78%;
+  --b4-accent-400: hsl(var(--b4-accent-h) var(--b4-accent-s) 56%);
+  --b4-accent-500: hsl(var(--b4-accent-h) var(--b4-accent-s) 48%);
+  --b4-accent-600: hsl(var(--b4-accent-h) var(--b4-accent-s) 40%);
+
+  /* ---- surfaces (elevation by lightness, not borders/shadows) ---- */
+  --b4-surface-canvas: var(--b4-gray-50);
+  --b4-surface-1: #ffffff;
+  --b4-surface-2: var(--b4-gray-100);
+  --b4-surface-3: var(--b4-gray-150);
+  --b4-surface-overlay: #ffffff;
+
+  /* ---- the "lit from above" edge ----
+     The same light source as Graphite's, at a strength that reads on a
+     near-white surface: a faint white edge would be invisible here, so
+     the highlight has to be strong enough to actually lighten the
+     surface it is drawn over. */
+  --b4-surface-highlight: rgba(255, 255, 255, 0.65);
+
+  /* ---- text ---- */
+  --b4-text-primary: var(--b4-gray-950);
+  --b4-text-secondary: var(--b4-gray-700);
+  --b4-text-tertiary: var(--b4-gray-600);
+  --b4-text-disabled: var(--b4-gray-400);
+  --b4-text-inverse: var(--b4-gray-50);
+  --b4-text-on-accent: #ffffff;
+
+  /* ---- borders ---- */
+  --b4-border-subtle: var(--b4-gray-200);
+  --b4-border-default: var(--b4-gray-250);
+  --b4-border-strong: var(--b4-gray-400);
+
+  /* ---- accent ---- */
+  --b4-accent: var(--b4-accent-500);
+  --b4-accent-hover: var(--b4-accent-600);
+  --b4-accent-active: var(--b4-accent-600);
+  --b4-accent-subtle-bg: color-mix(in srgb, var(--b4-accent-500) 10%, var(--b4-surface-1));
+  /* Porcelain's single --b4-accent already clears AA for both fill and
+     text-on-surface use (see the danger-text comment below for why). */
+  --b4-accent-text: var(--b4-accent);
+
+  /* ---- controls ---- */
+  --b4-control-bg: var(--b4-gray-150);
+  --b4-control-bg-hover: var(--b4-gray-200);
+  --b4-control-bg-active: var(--b4-gray-250);
+  --b4-control-bg-selected: var(--b4-gray-800);
+  --b4-control-fg: var(--b4-text-secondary);
+  --b4-control-fg-selected: var(--b4-gray-50);
+  --b4-control-indicator-bg: var(--b4-gray-800);
+
+  /* ---- status ---- */
+  /* darker than you'd pick by eye — #0f9d6a reads fine as text-on-tint but
+     fails 4.5:1 as a white-on-fill background (e.g. a future filled
+     StatusBadge/Toast success variant); #0c7a52 clears it with margin. */
+  --b4-success: #0c7a52;
+  --b4-success-bg: color-mix(in srgb, #0c7a52 10%, var(--b4-surface-1));
+  /* #b4740a reads fine on the eye but is 3.86:1 against the near-white
+     warning-bg tint — fails AA as badge/text use. #8f5c08 clears it. */
+  --b4-warning: #8f5c08;
+  --b4-warning-bg: color-mix(in srgb, #8f5c08 10%, var(--b4-surface-1));
+  /* #d6392f was right at the edge (4.3-4.48:1 depending on tint %, measured
+     in-browser via axe-core) no matter how the bg tint was tuned — darkened
+     the base color itself instead, which gives both uses real margin. */
+  --b4-danger: #c53128;
+  --b4-danger-bg: color-mix(in srgb, #c53128 5%, var(--b4-surface-1));
+  /* On Porcelain, the light surface and white button-fill text share the
+     same reference color, so --b4-danger already clears AA for both fill
+     and text-on-surface use — no separate value needed, but the token
+     still exists so components can use one name across both themes. */
+  --b4-danger-text: var(--b4-danger);
+  /* 10% tint measured at 4.33:1 in-browser — 6% clears AA with margin. */
+  --b4-info: #1c6fd1;
+  --b4-info-bg: color-mix(in srgb, #1c6fd1 6%, var(--b4-surface-1));
+
+  /* ---- focus ---- */
+  --b4-focus-ring-color: var(--b4-accent-500);
+
+  /* ---- shadow ---- */
+  --b4-shadow-raised: 0 1px 2px rgba(30, 27, 22, 0.06), 0 4px 12px rgba(30, 27, 22, 0.08);
+  --b4-shadow-overlay: 0 8px 24px rgba(30, 27, 22, 0.14), 0 2px 6px rgba(30, 27, 22, 0.1);
+}
+
+[data-b4-theme="porcelain"][data-b4-contrast="high"] {
+  --b4-text-secondary: var(--b4-gray-800);
+  --b4-text-tertiary: var(--b4-gray-700);
+  --b4-border-default: var(--b4-gray-400);
+  --b4-border-strong: var(--b4-gray-500);
+  --b4-control-bg-selected: var(--b4-gray-900);
+}
+

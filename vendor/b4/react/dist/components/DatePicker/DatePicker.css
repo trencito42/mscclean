@@ -1,0 +1,111 @@
+.b4-popover__popup:has(.b4-date-picker__calendar) {
+  max-inline-size: var(--available-width, 100vw);
+}
+
+.b4-date-picker__calendar {
+  --b4-date-picker-day-size: var(--b4-control-height);
+  display: flex;
+  flex-direction: column;
+  gap: var(--b4-space-3);
+  inline-size: min(
+    calc(7 * var(--b4-date-picker-day-size)),
+    calc(var(--available-width, 100vw) - 2 * var(--b4-space-7))
+  );
+  font-family: var(--b4-font-sans);
+}
+
+.b4-date-picker__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.b4-date-picker__month-label {
+  font-size: var(--b4-text-sm);
+  font-weight: var(--b4-weight-semibold);
+  color: var(--b4-text-primary);
+}
+
+.b4-date-picker__grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--b4-space-1);
+}
+
+.b4-date-picker__weekday-row,
+.b4-date-picker__week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.b4-date-picker__weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--b4-control-height-sm);
+  font-size: var(--b4-text-xs);
+  font-weight: var(--b4-weight-medium);
+  color: var(--b4-text-tertiary);
+}
+
+.b4-date-picker__cell {
+  display: flex;
+}
+
+.b4-date-picker__day {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--b4-space-0);
+  padding: var(--b4-space-0);
+  min-block-size: var(--b4-control-height-sm);
+  border: none;
+  border-radius: var(--b4-radius-md);
+  background: transparent;
+  color: var(--b4-text-primary);
+  font-size: var(--b4-text-sm);
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .b4-date-picker__day:hover:not([aria-disabled]):not(.b4-date-picker__day--selected) {
+    background: var(--b4-control-bg-hover);
+  }
+}
+
+.b4-date-picker__day:focus-visible {
+  outline: var(--b4-focus-ring-width) solid var(--b4-focus-ring-color);
+  outline-offset: calc(-1 * var(--b4-focus-ring-width));
+}
+
+.b4-date-picker__day--outside {
+  color: var(--b4-text-tertiary);
+}
+
+.b4-date-picker__day--selected {
+  background: var(--b4-control-bg-selected);
+  color: var(--b4-control-fg-selected);
+}
+
+.b4-date-picker__day--disabled {
+  color: var(--b4-text-disabled);
+  cursor: not-allowed;
+}
+
+.b4-date-picker__day[aria-current="date"]:not(.b4-date-picker__day--selected) {
+  box-shadow: inset 0 0 0 var(--b4-size-pixel) var(--b4-border-strong);
+}
+
+@media (pointer: coarse) {
+  .b4-date-picker__calendar {
+    --b4-date-picker-day-size: var(--b4-hit-target-min);
+  }
+  .b4-date-picker__day,
+  .b4-date-picker__header button {
+    min-block-size: var(--b4-hit-target-min);
+  }
+  .b4-date-picker__header button {
+    min-inline-size: var(--b4-hit-target-min);
+  }
+}

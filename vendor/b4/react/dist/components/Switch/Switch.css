@@ -1,0 +1,80 @@
+.b4-switch {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--b4-hit-target-min);
+  gap: var(--b4-space-5);
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--b4-font-sans);
+  font-size: var(--b4-text-base);
+  color: var(--b4-text-primary);
+}
+
+.b4-switch[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.b4-switch__track {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: var(--b4-space-11);
+  height: var(--b4-space-9);
+  flex-shrink: 0;
+  cursor: inherit;
+  padding: var(--b4-space-1);
+  border: none;
+  border-radius: var(--b4-radius-full);
+  background-color: var(--b4-control-bg);
+  transition: background-color var(--b4-duration-fast) var(--b4-ease-standard);
+}
+
+.b4-switch__track::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  inline-size: max(100%, var(--b4-hit-target-min));
+  block-size: max(100%, var(--b4-hit-target-min));
+  transform: translate(-50%, -50%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .b4-switch:hover:not([data-disabled]) .b4-switch__track:not([data-checked]) {
+    background-color: var(--b4-control-bg-hover);
+  }
+}
+.b4-switch:active:not([data-disabled]) .b4-switch__track:not([data-checked]) {
+  background-color: var(--b4-control-bg-active);
+}
+
+.b4-switch__track:focus-visible {
+  outline: var(--b4-focus-ring-width) solid var(--b4-focus-ring-color);
+  outline-offset: var(--b4-focus-ring-offset);
+}
+
+.b4-switch__track[data-checked] {
+  background-color: var(--b4-control-bg-selected);
+  justify-content: flex-end;
+}
+
+.b4-switch__thumb {
+  flex: none;
+  width: var(--b4-space-8);
+  height: var(--b4-space-8);
+  border-radius: var(--b4-radius-full);
+  background-color: var(--b4-control-fg);
+  pointer-events: none;
+  transition: background-color var(--b4-duration-fast) var(--b4-ease-standard);
+}
+
+.b4-switch__track[data-checked] .b4-switch__thumb {
+  background-color: var(--b4-control-fg-selected);
+}
+
+.b4-switch__label {
+  line-height: var(--b4-leading-normal);
+  overflow-wrap: anywhere;
+}

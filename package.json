@@ -1,0 +1,42 @@
+{
+  "name": "mscclean",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "sync-b4": "node scripts/sync-b4.mjs",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "node --experimental-strip-types src/db/seed.ts"
+  },
+  "dependencies": {
+    "@b4/motion": "file:./vendor/b4/motion",
+    "@b4/react": "file:./vendor/b4/react",
+    "@b4/tokens": "file:./vendor/b4/tokens",
+    "@base-ui/react": "1.9.0",
+    "drizzle-orm": "^0.45.4",
+    "motion": "14.14.0",
+    "next": "16.5.0",
+    "postgres": "^4.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,37 @@
+.b4-sheet__popup {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 85dvh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--b4-space-3);
+  padding: var(--b4-space-6);
+  padding-bottom: max(var(--b4-space-6), env(safe-area-inset-bottom));
+  background: var(--b4-surface-overlay);
+  border-top: 1px solid var(--b4-border-subtle);
+  border-radius: var(--b4-radius-xl) var(--b4-radius-xl) 0 0;
+  box-shadow: var(--b4-shadow-overlay);
+  pointer-events: auto;
+  font-family: var(--b4-font-sans);
+  transform: translateY(var(--drawer-swipe-movement-y, 0px));
+  transition: transform var(--b4-duration-base) var(--b4-ease-standard);
+}
+
+.b4-sheet__popup[data-swiping] {
+  transition: none;
+}
+
+.b4-sheet__popup[data-starting-style],
+.b4-sheet__popup[data-ending-style] {
+  transform: translateY(100%);
+}
+
+.b4-sheet__grabber {
+  align-self: center;
+  width: 36px;
+  height: 4px;
+  border-radius: var(--b4-radius-full);
+  background: var(--b4-border-strong);
+}
