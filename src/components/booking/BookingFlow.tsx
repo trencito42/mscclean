@@ -603,14 +603,17 @@ function StepDate({
           </div>
         ) : (
           <div className="day-strip" ref={stripRef} role="group" aria-label="Alege ziua">
-            {days.map((d) => {
+            {days.map((d, i) => {
               const p = dayParts(d.day);
+              // Pe desktop zilele stau în coloane luni–duminică; prima își alege coloana.
+              const column = i === 0 ? ((new Date(`${d.day}T12:00:00Z`).getUTCDay() + 6) % 7) + 1 : undefined;
               const free = d.slots.some((x) => x.available);
               return (
                 <button
                   key={d.day}
                   type="button"
                   className="day"
+                  data-column={column}
                   aria-pressed={state.day === d.day}
                   aria-label={`${p.long}${free ? "" : ", ocupat"}`}
                   disabled={!free}

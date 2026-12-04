@@ -9,22 +9,22 @@
 
 :root {
   --container: 1180px;
-  --gutter: var(--b4-space-5);
+  --gutter: var(--b4-space-8);
   --block-y: var(--b4-space-12);
   --header-h: 64px;
-  --card-pad: var(--b4-space-5);
+  --card-pad: var(--b4-space-8);
 }
 
 @media (min-width: 640px) {
   :root {
-    --gutter: var(--b4-space-8);
-    --card-pad: var(--b4-space-6);
+    --gutter: var(--b4-space-10);
+    --card-pad: var(--b4-space-9);
   }
 }
 
 @media (min-width: 900px) {
   :root {
-    --block-y: var(--b4-space-16);
+    --block-y: var(--b4-space-13);
     --header-h: 72px;
   }
 }
@@ -39,7 +39,7 @@ html {
   -webkit-text-size-adjust: 100%;
   background: var(--b4-surface-canvas);
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + var(--b4-space-4));
+  scroll-padding-top: calc(var(--header-h) + var(--b4-space-7));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -97,7 +97,7 @@ a.b4-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--b4-space-2);
+  gap: var(--b4-space-4);
 }
 
 /* ---------- Cadru ---------- */
@@ -133,7 +133,7 @@ a.b4-button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--b4-space-3);
+  gap: var(--b4-space-6);
   min-height: var(--header-h);
   padding-top: env(safe-area-inset-top);
 }
@@ -145,26 +145,24 @@ a.b4-button {
   top: 0;
   z-index: var(--b4-z-sticky);
   padding-top: env(safe-area-inset-top);
-  background: color-mix(in srgb, var(--b4-surface-canvas) 88%, transparent);
-  backdrop-filter: saturate(1.4) blur(14px);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  background: var(--b4-surface-canvas);
 }
 
 .site-header__inner {
   display: flex;
   align-items: center;
-  gap: var(--b4-space-6);
+  gap: var(--b4-space-9);
   min-height: var(--header-h);
 }
 
 .site-nav {
   display: none;
-  gap: var(--b4-space-1);
+  gap: var(--b4-space-2);
   margin-left: auto;
 }
 
 .site-nav__link {
-  padding: var(--b4-space-2) var(--b4-space-3);
+  padding: var(--b4-space-4) var(--b4-space-6);
   border-radius: var(--b4-radius-md);
   color: var(--b4-text-secondary);
   font-size: var(--b4-text-sm);
@@ -191,7 +189,7 @@ a.b4-button {
   margin-left: auto;
   display: inline-flex;
   align-items: center;
-  gap: var(--b4-space-2);
+  gap: var(--b4-space-4);
   font-size: var(--b4-text-sm);
   color: var(--b4-text-secondary);
 }
@@ -209,7 +207,7 @@ a.b4-button {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: var(--b4-space-2);
+  gap: var(--b4-space-4);
   font-weight: var(--b4-weight-bold);
   font-size: var(--b4-text-lg);
   letter-spacing: var(--b4-tracking-tight);
@@ -236,9 +234,9 @@ a.b4-button {
 .back-link {
   display: inline-flex;
   align-items: center;
-  gap: var(--b4-space-1);
+  gap: var(--b4-space-2);
   min-height: var(--b4-hit-target-min);
-  padding: 0 var(--b4-space-2) 0 0;
+  padding: 0 var(--b4-space-4) 0 0;
   color: var(--b4-text-secondary);
   font-size: var(--b4-text-md);
   text-decoration: none;
@@ -294,7 +292,7 @@ a.b4-button {
 }
 
 .lead {
-  margin: var(--b4-space-4) 0 0;
+  margin: var(--b4-space-7) 0 0;
   font-size: var(--b4-text-lg);
   line-height: var(--b4-leading-relaxed);
   color: var(--b4-text-secondary);
@@ -305,9 +303,9 @@ a.b4-button {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: var(--b4-space-2);
-  margin: 0 0 var(--b4-space-5);
-  padding: var(--b4-space-1) var(--b4-space-3);
+  gap: var(--b4-space-4);
+  margin: 0 0 var(--b4-space-8);
+  padding: var(--b4-space-2) var(--b4-space-6);
   border-radius: var(--b4-radius-full);
   background: var(--b4-accent-subtle-bg);
   color: var(--b4-accent-text);
@@ -316,7 +314,7 @@ a.b4-button {
 }
 
 .kicker {
-  margin: 0 0 var(--b4-space-3);
+  margin: 0 0 var(--b4-space-6);
   color: var(--b4-accent-text);
   font-size: var(--b4-text-sm);
   font-weight: var(--b4-weight-semibold);
@@ -333,7 +331,7 @@ a.b4-button {
 }
 
 .note {
-  margin: var(--b4-space-3) 0 0;
+  margin: var(--b4-space-6) 0 0;
   font-size: var(--b4-text-sm);
   color: var(--b4-text-secondary);
   line-height: var(--b4-leading-snug);
@@ -370,14 +368,14 @@ a.b4-button {
 }
 
 .card__text {
-  margin: var(--b4-space-2) 0 0;
+  margin: var(--b4-space-4) 0 0;
   color: var(--b4-text-secondary);
   line-height: var(--b4-leading-snug);
 }
 
 .card__note {
-  margin: var(--b4-space-4) 0 0;
-  padding-top: var(--b4-space-4);
+  margin: var(--b4-space-7) 0 0;
+  padding-top: var(--b4-space-7);
   font-size: var(--b4-text-sm);
   color: var(--b4-text-secondary);
 }
@@ -396,9 +394,9 @@ a.b4-button {
 .text-link {
   display: inline-flex;
   align-items: center;
-  gap: var(--b4-space-1);
+  gap: var(--b4-space-2);
   margin-top: auto;
-  padding-top: var(--b4-space-4);
+  padding-top: var(--b4-space-7);
   color: var(--b4-accent-text);
   font-weight: var(--b4-weight-semibold);
   text-decoration: none;
@@ -411,16 +409,16 @@ a.b4-button {
 
 .checklist {
   list-style: none;
-  margin: var(--b4-space-6) 0 0;
+  margin: var(--b4-space-9) 0 0;
   padding: 0;
   display: grid;
-  gap: var(--b4-space-3);
+  gap: var(--b4-space-6);
 }
 
 .checklist li {
   display: flex;
   align-items: flex-start;
-  gap: var(--b4-space-3);
+  gap: var(--b4-space-6);
   line-height: var(--b4-leading-snug);
 }
 
@@ -436,24 +434,24 @@ a.b4-button {
 }
 
 .checklist--compact {
-  margin-top: var(--b4-space-4);
+  margin-top: var(--b4-space-7);
 }
 
 /* ---------- Secțiuni de formular ---------- */
 
 .section {
-  margin-top: var(--b4-space-8);
+  margin-top: var(--b4-space-10);
 }
 
 .section__head {
-  margin: 0 0 var(--b4-space-3);
+  margin: 0 0 var(--b4-space-6);
   font-size: var(--b4-text-lg);
   font-weight: var(--b4-weight-semibold);
   letter-spacing: var(--b4-tracking-tight);
 }
 
 .section__hint {
-  margin: calc(var(--b4-space-2) * -1) 0 var(--b4-space-3);
+  margin: calc(var(--b4-space-4) * -1) 0 var(--b4-space-6);
   color: var(--b4-text-secondary);
   font-size: var(--b4-text-sm);
   line-height: var(--b4-leading-snug);
@@ -462,11 +460,11 @@ a.b4-button {
 .panel {
   background: var(--b4-surface-1);
   border-radius: var(--b4-radius-xl);
-  padding: 0 var(--b4-space-4);
+  padding: 0 var(--b4-space-7);
 }
 
 .panel--spaced {
-  margin-bottom: var(--b4-space-3);
+  margin-bottom: var(--b4-space-6);
 }
 
 /* ---------- Contor (+ / −) ---------- */
@@ -475,9 +473,9 @@ a.b4-button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--b4-space-3);
+  gap: var(--b4-space-6);
   min-height: 72px;
-  padding: var(--b4-space-2) 0;
+  padding: var(--b4-space-4) 0;
 }
 
 .counter__label {
@@ -495,7 +493,7 @@ a.b4-button {
 .counter__controls {
   display: flex;
   align-items: center;
-  gap: var(--b4-space-2);
+  gap: var(--b4-space-4);
   flex-shrink: 0;
 }
 
@@ -511,7 +509,7 @@ a.b4-button {
 
 .options {
   display: grid;
-  gap: var(--b4-space-3);
+  gap: var(--b4-space-6);
 }
 
 .options--2 {
@@ -535,10 +533,10 @@ a.b4-button {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--b4-space-1);
+  gap: var(--b4-space-2);
   width: 100%;
   min-height: 64px;
-  padding: var(--b4-space-4);
+  padding: var(--b4-space-7);
   border: 0;
   border-radius: var(--b4-radius-xl);
   background: var(--b4-surface-1);
@@ -605,7 +603,7 @@ a.b4-button {
 .option--row {
   flex-direction: row;
   align-items: center;
-  gap: var(--b4-space-4);
+  gap: var(--b4-space-7);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -627,6 +625,19 @@ a.b4-button {
   }
 }
 
+/* ---------- Zile și ore ---------- */
+
+.day-strip {
+  display: flex;
+  gap: var(--b4-space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin: 0 calc(var(--gutter) * -1);
+  padding: var(--b4-space-2) var(--gutter);
+  scroll-padding: 0 var(--gutter);
+}
+
 .day-strip::-webkit-scrollbar {
   display: none;
 }
@@ -635,7 +646,7 @@ a.b4-button {
   /* Pe desktop, toate zilele într-o grilă, fără scroll orizontal ascuns. */
   .day-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     overflow: visible;
     margin: 0;
     padding: 0;
@@ -649,7 +660,7 @@ a.b4-button {
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: var(--b4-space-3) 0;
+  padding: var(--b4-space-6) 0;
   border: 0;
   border-radius: var(--b4-radius-xl);
   background: var(--b4-surface-1);
@@ -709,7 +720,7 @@ a.b4-button {
 .slots {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--b4-space-2);
+  gap: var(--b4-space-4);
 }
 
 @media (min-width: 420px) {
@@ -750,7 +761,7 @@ a.b4-button {
 }
 
 .empty-day {
-  padding: var(--b4-space-8) var(--b4-space-5);
+  padding: var(--b4-space-10) var(--b4-space-8);
   border-radius: var(--b4-radius-xl);
   color: var(--b4-text-secondary);
   text-align: center;
@@ -765,7 +776,7 @@ a.b4-button {
   background: color-mix(in srgb, var(--b4-surface-1) 94%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  padding-bottom: max(var(--b4-space-3), env(safe-area-inset-bottom));
+  padding-bottom: max(var(--b4-space-6), env(safe-area-inset-bottom));
   transition: transform var(--b4-duration-base) var(--b4-ease-standard);
 }
 
@@ -783,8 +794,8 @@ a.b4-button {
 .pricebar__inner {
   display: flex;
   align-items: center;
-  gap: var(--b4-space-4);
-  padding-top: var(--b4-space-3);
+  gap: var(--b4-space-7);
+  padding-top: var(--b4-space-6);
 }
 
 .pricebar__price {
@@ -816,7 +827,7 @@ a.b4-button {
 
 .pricebar__action .b4-button {
   min-height: 52px;
-  padding-inline: var(--b4-space-6);
+  padding-inline: var(--b4-space-9);
 }
 
 /* Spațiu jos ca bara fixă să nu acopere conținutul (doar pe telefon). */
@@ -848,8 +859,8 @@ a.b4-button {
 /* ---------- Fluxul de rezervare ---------- */
 
 .flow {
-  padding-top: var(--b4-space-5);
-  padding-bottom: var(--b4-space-10);
+  padding-top: var(--b4-space-8);
+  padding-bottom: var(--b4-space-11);
 }
 
 .flow__main {
@@ -864,11 +875,11 @@ a.b4-button {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--b4-space-3);
+  gap: var(--b4-space-6);
 }
 
 .step-title {
-  margin: var(--b4-space-6) 0 0;
+  margin: var(--b4-space-9) 0 0;
   font-size: var(--b4-text-3xl);
   line-height: 1.1;
   font-weight: var(--b4-weight-bold);
@@ -876,7 +887,7 @@ a.b4-button {
 }
 
 .step-title + .lead {
-  margin-top: var(--b4-space-2);
+  margin-top: var(--b4-space-4);
 }
 
 @media (min-width: 1024px) {
@@ -885,13 +896,13 @@ a.b4-button {
     grid-template-columns: minmax(0, 1fr) 380px;
     gap: var(--b4-space-12);
     align-items: start;
-    padding-top: var(--b4-space-8);
-    padding-bottom: var(--b4-space-16);
+    padding-top: var(--b4-space-10);
+    padding-bottom: var(--b4-space-13);
   }
   .flow__aside {
     display: block;
     position: sticky;
-    top: calc(var(--header-h) + var(--b4-space-6));
+    top: calc(var(--header-h) + var(--b4-space-9));
   }
   .step-title {
     font-size: var(--b4-text-4xl);
@@ -902,7 +913,7 @@ a.b4-button {
 .order {
   background: var(--b4-surface-1);
   border-radius: var(--b4-radius-xl);
-  padding: var(--b4-space-6);
+  padding: var(--b4-space-9);
 }
 
 .order__title {
@@ -913,16 +924,16 @@ a.b4-button {
 }
 
 .order__meta {
-  margin: var(--b4-space-4) 0 0;
+  margin: var(--b4-space-7) 0 0;
   display: grid;
-  gap: var(--b4-space-2);
+  gap: var(--b4-space-4);
   font-size: var(--b4-text-sm);
 }
 
 .order__meta > div {
   display: grid;
   grid-template-columns: 88px 1fr;
-  gap: var(--b4-space-3);
+  gap: var(--b4-space-6);
 }
 
 .order__meta dt {
@@ -935,12 +946,12 @@ a.b4-button {
 }
 
 .order__lines {
-  margin-top: var(--b4-space-5);
-  padding-top: var(--b4-space-3);
+  margin-top: var(--b4-space-8);
+  padding-top: var(--b4-space-6);
 }
 
 .order__action {
-  margin-top: var(--b4-space-5);
+  margin-top: var(--b4-space-8);
 }
 
 .order__action .b4-button {
@@ -950,10 +961,10 @@ a.b4-button {
 
 .order__assurances {
   list-style: none;
-  margin: var(--b4-space-5) 0 0;
+  margin: var(--b4-space-8) 0 0;
   padding: 0;
   display: grid;
-  gap: var(--b4-space-2);
+  gap: var(--b4-space-4);
   font-size: var(--b4-text-sm);
   color: var(--b4-text-secondary);
 }
@@ -961,7 +972,7 @@ a.b4-button {
 .order__assurances li {
   display: flex;
   align-items: center;
-  gap: var(--b4-space-2);
+  gap: var(--b4-space-4);
 }
 
 .order__assurances svg {
@@ -974,7 +985,7 @@ a.b4-button {
 .summary {
   background: var(--b4-surface-1);
   border-radius: var(--b4-radius-xl);
-  padding: var(--b4-space-5);
+  padding: var(--b4-space-8);
 }
 
 .order .summary__row:first-child {
@@ -984,8 +995,8 @@ a.b4-button {
 .summary__row {
   display: flex;
   justify-content: space-between;
-  gap: var(--b4-space-3);
-  padding: var(--b4-space-2) 0;
+  gap: var(--b4-space-6);
+  padding: var(--b4-space-4) 0;
   font-size: var(--b4-text-md);
 }
 
@@ -1000,8 +1011,8 @@ a.b4-button {
 }
 
 .summary__row--total {
-  margin-top: var(--b4-space-3);
-  padding-top: var(--b4-space-3);
+  margin-top: var(--b4-space-6);
+  padding-top: var(--b4-space-6);
   font-weight: var(--b4-weight-bold);
   font-size: var(--b4-text-lg);
 }
@@ -1013,7 +1024,7 @@ a.b4-button {
 }
 
 .summary__meta {
-  margin: var(--b4-space-1) 0 var(--b4-space-3);
+  margin: var(--b4-space-2) 0 var(--b4-space-6);
   font-size: var(--b4-text-sm);
   color: var(--b4-text-secondary);
 }
@@ -1022,7 +1033,7 @@ a.b4-button {
 
 .fields {
   display: grid;
-  gap: var(--b4-space-4);
+  gap: var(--b4-space-7);
 }
 
 @media (min-width: 640px) {
@@ -1041,18 +1052,18 @@ a.b4-button {
 }
 
 .terms {
-  margin-top: var(--b4-space-5);
+  margin-top: var(--b4-space-8);
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--b4-space-2);
+  gap: var(--b4-space-4);
 }
 
 .chip {
   min-height: var(--b4-hit-target-min);
-  padding: 0 var(--b4-space-4);
+  padding: 0 var(--b4-space-7);
   border: 0;
   border-radius: var(--b4-radius-full);
   background: var(--b4-surface-1);
@@ -1069,7 +1080,7 @@ a.b4-button {
 }
 
 .field-error {
-  margin: var(--b4-space-2) 0 0;
+  margin: var(--b4-space-4) 0 0;
   font-size: var(--b4-text-sm);
   color: var(--b4-danger-text);
 }
@@ -1077,8 +1088,8 @@ a.b4-button {
 /* ---------- Confirmare ---------- */
 
 .done {
-  padding-top: var(--b4-space-10);
-  padding-bottom: var(--b4-space-16);
+  padding-top: var(--b4-space-11);
+  padding-bottom: var(--b4-space-13);
 }
 
 .done__card {
@@ -1090,7 +1101,7 @@ a.b4-button {
   .done__card {
     background: var(--b4-surface-1);
     border-radius: var(--b4-radius-xl);
-    padding: var(--b4-space-10);
+    padding: var(--b4-space-11);
   }
   .done__card .summary {
     background: var(--b4-surface-2);
@@ -1105,7 +1116,7 @@ a.b4-button {
   color: var(--b4-success);
   display: grid;
   place-items: center;
-  margin-bottom: var(--b4-space-6);
+  margin-bottom: var(--b4-space-9);
 }
 
 .done__icon[data-tone="pending"] {
@@ -1121,7 +1132,7 @@ a.b4-button {
 .done__actions {
   display: flex;
   flex-direction: column;
-  gap: var(--b4-space-3);
+  gap: var(--b4-space-6);
 }
 
 .done__actions .b4-button {
@@ -1140,7 +1151,7 @@ a.b4-button {
 }
 
 .stack-gap {
-  margin-bottom: var(--b4-space-4);
+  margin-bottom: var(--b4-space-7);
 }
 
 .done__lead::first-letter {
@@ -1149,8 +1160,8 @@ a.b4-button {
 
 .code {
   display: inline-block;
-  margin-top: var(--b4-space-4);
-  padding: var(--b4-space-1) var(--b4-space-3);
+  margin-top: var(--b4-space-7);
+  padding: var(--b4-space-2) var(--b4-space-6);
   border-radius: var(--b4-radius-md);
   background: var(--b4-surface-2);
   font-family: var(--b4-font-mono);
@@ -1162,31 +1173,21 @@ a.b4-button {
 
 .hero {
   position: relative;
-  padding: var(--b4-space-8) 0 var(--b4-space-10);
+  padding: var(--b4-space-10) 0 var(--b4-space-11);
   overflow: hidden;
-}
-
-/* Lumină discretă în accent, doar decor. */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: -40% -20% auto auto;
-  width: 900px;
-  height: 900px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--b4-accent-subtle-bg), transparent);
-  pointer-events: none;
 }
 
 .hero__grid {
   position: relative;
   display: grid;
-  gap: var(--b4-space-8);
+  /* minmax(0, …): coloana nu se lățește după conținut și nu iese din ecran. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--b4-space-10);
 }
 
 @media (min-width: 900px) {
   .hero {
-    padding: var(--b4-space-16) 0;
+    padding: var(--b4-space-13) 0;
   }
   .hero__grid {
     grid-template-columns: minmax(0, 1.1fr) minmax(360px, 440px);
@@ -1203,7 +1204,7 @@ a.b4-button {
 }
 
 .quote-card__head {
-  margin-bottom: var(--b4-space-4);
+  margin-bottom: var(--b4-space-7);
 }
 
 .quote-card__title {
@@ -1214,7 +1215,7 @@ a.b4-button {
 }
 
 .quote-card__sub {
-  margin: var(--b4-space-1) 0 0;
+  margin: var(--b4-space-2) 0 0;
   font-size: var(--b4-text-sm);
   color: var(--b4-text-secondary);
 }
@@ -1224,7 +1225,7 @@ a.b4-button {
 }
 
 .quote-card__label {
-  margin: var(--b4-space-5) 0 var(--b4-space-2);
+  margin: var(--b4-space-8) 0 var(--b4-space-4);
   font-size: var(--b4-text-sm);
   font-weight: var(--b4-weight-semibold);
 }
@@ -1232,9 +1233,9 @@ a.b4-button {
 .quote-card__result {
   display: flex;
   flex-direction: column;
-  gap: var(--b4-space-1);
-  margin-top: var(--b4-space-6);
-  padding-top: var(--b4-space-5);
+  gap: var(--b4-space-2);
+  margin-top: var(--b4-space-9);
+  padding-top: var(--b4-space-8);
 }
 
 .quote-card__amount {
@@ -1252,12 +1253,12 @@ a.b4-button {
 
 .quote-card__cta {
   width: 100%;
-  margin-top: var(--b4-space-5);
+  margin-top: var(--b4-space-8);
   min-height: 52px;
 }
 
 .quote-card__note {
-  margin: var(--b4-space-3) 0 0;
+  margin: var(--b4-space-6) 0 0;
   text-align: center;
   font-size: var(--b4-text-sm);
   color: var(--b4-text-secondary);
@@ -1272,29 +1273,29 @@ a.b4-button {
 .facts__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--b4-space-6) var(--b4-space-4);
-  padding-top: var(--b4-space-8);
-  padding-bottom: var(--b4-space-8);
+  gap: var(--b4-space-9) var(--b4-space-7);
+  padding-top: var(--b4-space-10);
+  padding-bottom: var(--b4-space-10);
 }
 
 @media (min-width: 900px) {
   .facts__grid {
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--b4-space-8);
+    gap: var(--b4-space-10);
   }
 }
 
 .fact {
   display: flex;
   flex-direction: column;
-  gap: var(--b4-space-3);
+  gap: var(--b4-space-6);
 }
 
 @media (min-width: 640px) {
   .fact {
     flex-direction: row;
     align-items: center;
-    gap: var(--b4-space-4);
+    gap: var(--b4-space-7);
   }
 }
 
@@ -1327,11 +1328,11 @@ a.b4-button {
 
 .block__head {
   max-width: 640px;
-  margin-bottom: var(--b4-space-8);
+  margin-bottom: var(--b4-space-10);
 }
 
 .block__lead {
-  margin: var(--b4-space-4) 0 0;
+  margin: var(--b4-space-7) 0 0;
   font-size: var(--b4-text-lg);
   line-height: var(--b4-leading-relaxed);
   color: var(--b4-text-secondary);
@@ -1340,14 +1341,14 @@ a.b4-button {
 
 @media (min-width: 900px) {
   .block__head {
-    margin-bottom: var(--b4-space-10);
+    margin-bottom: var(--b4-space-11);
   }
 }
 
 /* Servicii */
 .services {
   display: grid;
-  gap: var(--b4-space-4);
+  gap: var(--b4-space-7);
 }
 
 .service {
@@ -1356,7 +1357,7 @@ a.b4-button {
 }
 
 .service .icon-tile {
-  margin-bottom: var(--b4-space-5);
+  margin-bottom: var(--b4-space-8);
 }
 
 @media (min-width: 640px) {
@@ -1374,7 +1375,7 @@ a.b4-button {
 @media (min-width: 1024px) {
   .services {
     grid-template-columns: 1fr 1fr 1.4fr;
-    gap: var(--b4-space-5);
+    gap: var(--b4-space-8);
   }
   .service--list {
     grid-column: auto;
@@ -1387,7 +1388,7 @@ a.b4-button {
 /* Prețuri */
 .plans {
   display: grid;
-  gap: var(--b4-space-4);
+  gap: var(--b4-space-7);
 }
 
 @media (min-width: 640px) {
@@ -1399,7 +1400,7 @@ a.b4-button {
 @media (min-width: 1024px) {
   .plans {
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--b4-space-5);
+    gap: var(--b4-space-8);
   }
 }
 
@@ -1412,11 +1413,11 @@ a.b4-button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--b4-space-2);
+  gap: var(--b4-space-4);
 }
 
 .plan__price {
-  margin: var(--b4-space-5) 0 0;
+  margin: var(--b4-space-8) 0 0;
   font-size: var(--b4-text-3xl);
   font-weight: var(--b4-weight-bold);
   letter-spacing: -0.03em;
@@ -1432,19 +1433,19 @@ a.b4-button {
 }
 
 .plans__note {
-  margin: var(--b4-space-5) 0 0;
+  margin: var(--b4-space-8) 0 0;
   color: var(--b4-text-secondary);
 }
 
 .extras {
-  margin-top: var(--b4-space-8);
+  margin-top: var(--b4-space-10);
   display: grid;
-  gap: var(--b4-space-5);
+  gap: var(--b4-space-8);
 }
 
 .extras__head {
   display: flex;
-  gap: var(--b4-space-4);
+  gap: var(--b4-space-7);
   align-items: flex-start;
 }
 
@@ -1452,7 +1453,7 @@ a.b4-button {
   .extras {
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: var(--b4-space-10);
+    gap: var(--b4-space-11);
   }
 }
 
@@ -1464,8 +1465,8 @@ a.b4-button {
 .price-list > div {
   display: flex;
   justify-content: space-between;
-  gap: var(--b4-space-4);
-  padding: var(--b4-space-3) 0;
+  gap: var(--b4-space-7);
+  padding: var(--b4-space-6) 0;
 }
 
 .price-list > div:first-child {
@@ -1489,13 +1490,13 @@ a.b4-button {
   list-style: none;
   counter-reset: how;
   display: grid;
-  gap: var(--b4-space-4);
+  gap: var(--b4-space-7);
 }
 
 @media (min-width: 900px) {
   .how {
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--b4-space-5);
+    gap: var(--b4-space-8);
   }
 }
 
@@ -1507,7 +1508,7 @@ a.b4-button {
   content: counter(how);
   width: 40px;
   height: 40px;
-  margin-bottom: var(--b4-space-5);
+  margin-bottom: var(--b4-space-8);
   border-radius: var(--b4-radius-full);
   background: var(--b4-accent);
   color: var(--b4-text-on-accent);
@@ -1521,12 +1522,12 @@ a.b4-button {
   .faq-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-    gap: var(--b4-space-16);
+    gap: var(--b4-space-13);
     align-items: start;
   }
   .faq-layout .block__head {
     position: sticky;
-    top: calc(var(--header-h) + var(--b4-space-8));
+    top: calc(var(--header-h) + var(--b4-space-10));
   }
 }
 
@@ -1534,14 +1535,14 @@ a.b4-button {
 .cta {
   display: flex;
   flex-direction: column;
-  gap: var(--b4-space-6);
-  padding: var(--b4-space-8) var(--card-pad);
+  gap: var(--b4-space-9);
+  padding: var(--b4-space-10) var(--card-pad);
   border-radius: var(--b4-radius-xl);
   background: var(--b4-accent-subtle-bg);
 }
 
 .cta__text {
-  margin: var(--b4-space-3) 0 0;
+  margin: var(--b4-space-6) 0 0;
   font-size: var(--b4-text-lg);
   color: var(--b4-text-secondary);
 }
@@ -1560,7 +1561,7 @@ a.b4-button {
   }
   .cta__button {
     align-self: auto;
-    padding-inline: var(--b4-space-8);
+    padding-inline: var(--b4-space-10);
   }
 }
 
@@ -1573,8 +1574,8 @@ a.b4-button {
 
 .site-footer__grid {
   display: grid;
-  gap: var(--b4-space-8);
-  padding: var(--b4-space-12) 0 var(--b4-space-10);
+  gap: var(--b4-space-10);
+  padding: var(--b4-space-12) 0 var(--b4-space-11);
 }
 
 @media (min-width: 640px) {
@@ -1589,7 +1590,7 @@ a.b4-button {
 @media (min-width: 1024px) {
   .site-footer__grid {
     grid-template-columns: 1.6fr 1fr 1.2fr 1fr;
-    gap: var(--b4-space-10);
+    gap: var(--b4-space-11);
   }
   .site-footer__about {
     grid-column: auto;
@@ -1597,13 +1598,13 @@ a.b4-button {
 }
 
 .site-footer__about p {
-  margin: var(--b4-space-3) 0 0;
+  margin: var(--b4-space-6) 0 0;
   max-width: 36ch;
   line-height: var(--b4-leading-relaxed);
 }
 
 .site-footer__head {
-  margin: 0 0 var(--b4-space-3);
+  margin: 0 0 var(--b4-space-6);
   font-size: var(--b4-text-sm);
   font-weight: var(--b4-weight-semibold);
 }
@@ -1619,7 +1620,7 @@ a.b4-button {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--b4-space-2);
+  gap: var(--b4-space-4);
 }
 
 .site-footer__links a {
@@ -1637,12 +1638,106 @@ a.b4-button {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--b4-space-2) var(--b4-space-6);
-  padding: var(--b4-space-5) 0 max(var(--b4-space-5), env(safe-area-inset-bottom));
+  gap: var(--b4-space-4) var(--b4-space-9);
+  padding: var(--b4-space-8) 0 max(var(--b4-space-8), env(safe-area-inset-bottom));
   color: var(--b4-text-tertiary);
 }
 
 .legal {
-  padding-top: var(--b4-space-8);
-  padding-bottom: var(--b4-space-16);
+  padding-top: var(--b4-space-10);
+  padding-bottom: var(--b4-space-13);
+}
+
+/* ---------- Ajustări peste componentele b4 ---------- */
+
+/* Pașii b4 împart lățimea egal: le dăm loc, ca etichetele să nu se rupă. */
+.flow__stepper {
+  width: 100%;
+  max-width: 460px;
+}
+
+/* Întrebările de pe landing: text de citit, nu de panou de control.
+   Separare prin fundal, fără linii. */
+.faq {
+  display: grid;
+  gap: var(--b4-space-4);
+}
+
+.faq .b4-accordion__item,
+.faq .b4-accordion__item:first-child {
+  border: 0;
+  border-radius: var(--b4-radius-xl);
+  background: var(--b4-surface-canvas);
+  padding: 0 var(--b4-space-8);
+}
+
+.faq .b4-accordion__trigger {
+  height: auto;
+  min-height: 64px;
+  padding: var(--b4-space-7) 0;
+  font-size: var(--b4-text-lg);
+  font-weight: var(--b4-weight-semibold);
+  justify-content: space-between;
+  flex-direction: row-reverse;
+}
+
+.faq .b4-accordion__content {
+  padding-bottom: var(--b4-space-8);
+  font-size: var(--b4-text-md);
+  line-height: var(--b4-leading-relaxed);
+  max-width: 60ch;
+}
+
+/* Pe desktop e loc: mai mult aer în formular. */
+@media (min-width: 1024px) {
+  .flow .section {
+    margin-top: var(--b4-space-11);
+  }
+  .flow .option {
+    padding: var(--b4-space-8);
+  }
+  .flow .panel {
+    padding: var(--b4-space-2) var(--b4-space-8);
+  }
+  .flow .options {
+    gap: var(--b4-space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .day[data-column="1"] {
+    grid-column-start: 1;
+  }
+  .day[data-column="2"] {
+    grid-column-start: 2;
+  }
+  .day[data-column="3"] {
+    grid-column-start: 3;
+  }
+  .day[data-column="4"] {
+    grid-column-start: 4;
+  }
+  .day[data-column="5"] {
+    grid-column-start: 5;
+  }
+  .day[data-column="6"] {
+    grid-column-start: 6;
+  }
+  .day[data-column="7"] {
+    grid-column-start: 7;
+  }
+}
+
+/* Comutatorul b4 din calculator ocupă toată lățimea și împarte spațiul egal. */
+.quote-card__segmented {
+  display: flex;
+  width: 100%;
+}
+
+.quote-card__segmented .b4-segmented-control__item {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
 }
