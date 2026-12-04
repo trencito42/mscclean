@@ -50,7 +50,7 @@ export function QuickQuote({ settings: s }: { settings: BusinessSettings }) {
       <SegmentedControl
         aria-label="Cât de murdar e"
         className="quote-card__segmented"
-        items={s.estimate.conditions.map((c) => ({ value: c.id, label: c.label }))}
+        items={s.estimate.conditions.map((c) => ({ value: c.id, label: c.shortLabel ?? c.label }))}
         value={conditionId}
         onValueChange={setConditionId}
       />

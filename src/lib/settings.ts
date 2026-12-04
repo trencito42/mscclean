@@ -24,6 +24,8 @@ export const serviceTypeSchema = z.object({
 export const conditionSchema = z.object({
   id: z.string().min(1),
   label: z.string().min(1),
+  /** Varianta scurtă pentru taburi (un singur rând pe telefon). Lipsă = label. */
+  shortLabel: z.string().min(1).optional(),
   description: z.string(),
   recommendedHours: z.number().positive(),
 });
@@ -119,12 +121,14 @@ export const DEFAULT_SETTINGS: BusinessSettings = {
       {
         id: "normal",
         label: "Întreținere",
+        shortLabel: "Normal",
         description: "Curățată regulat, doar praf și urme obișnuite.",
         recommendedHours: 3,
       },
       {
         id: "dirty",
         label: "Destul de murdar",
+        shortLabel: "Murdar",
         description: "N-a mai fost făcută curat de câteva săptămâni.",
         recommendedHours: 4,
       },

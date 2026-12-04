@@ -1753,12 +1753,15 @@ a.b4-button {
   width: 100%;
 }
 
+/* Taburile stau mereu pe un rând: etichetele scurte vin din settings (shortLabel). */
 .quote-card__segmented .b4-segmented-control__item {
-  flex: 1 1 0;
+  flex: 1 1 auto;
   min-width: 0;
-  white-space: normal;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   text-align: center;
-  line-height: 1.2;
+  padding-inline: var(--b4-space-6);
 }
 
 /* ---------- Pasul „Când venim?” ---------- */
