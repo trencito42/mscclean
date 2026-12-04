@@ -200,8 +200,12 @@ a.b4-button {
   margin-left: auto;
 }
 
-.site-nav + .site-header__cta {
-  margin-left: 0;
+/* Doar când meniul e vizibil (desktop) butonul stă lângă el; pe telefon
+   meniul e ascuns, iar butonul rămâne împins în dreapta. */
+@media (min-width: 900px) {
+  .site-nav + .site-header__cta {
+    margin-left: 0;
+  }
 }
 
 .site-header__secure {
@@ -1698,6 +1702,17 @@ a.b4-button {
   font-weight: var(--b4-weight-semibold);
   justify-content: space-between;
   flex-direction: row-reverse;
+}
+
+/* Închiderea animată: înălțimea rămâne pe variabila Base UI până la
+   data-ending-style. În b4 panoul trecea direct pe 0 de la auto și sărea. */
+.b4-accordion__panel {
+  height: var(--accordion-panel-height);
+}
+
+.b4-accordion__panel[data-starting-style],
+.b4-accordion__panel[data-ending-style] {
+  height: 0;
 }
 
 .faq .b4-accordion__content {
