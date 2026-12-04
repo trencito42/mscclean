@@ -1,12 +1,17 @@
 import { randomInt } from "node:crypto";
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { getDb, schema } from "@/db";
 import { bookingRequestSchema, type BookingConfirmation, type BookingErrorResponse } from "@/lib/booking-request";
+import { formatWhenRo } from "@/lib/dates";
+import { checkoutHoldMinutes } from "@/lib/payments";
 import { computeQuote, QuoteError } from "@/lib/pricing";
+import { formatRon } from "@/lib/settings";
 import { getSettings } from "@/lib/settings.server";
 import { computeAvailability, freeTeams, zonedDay } from "@/lib/slots";
 import { loadBusy, loadTeamIds } from "@/server/availability";
+import { createCheckout, ensureStripeCustomer, isPgError } from "@/server/payments";
+import { getStripe } from "@/server/stripe";
 
 export const dynamic = "force-dynamic";
 
@@ -83,9 +88,11 @@ export async function POST(req: Request) {
   }
 
   /* ---------- Cu bază de date ---------- */
-  // Plata Stripe se adaugă în pasul următor; până atunci rezervarea se
-  // confirmă direct și plata e înregistrată ca „demo”.
-  const paymentsEnabled = false;
+  // Cu Stripe: rezervarea ține slotul cât e deschisă pagina de plată și se
+  // confirmă din webhook. Fără Stripe: se confirmă direct, plata e „demo”.
+  const stripe = getStripe();
+  const paymentsEnabled = Boolean(stripe);
+  const holdExpiresAt = new Date(now.getTime() + checkoutHoldMinutes(settings.schedule.holdMinutes) * 60_000);
 
   try {
     const result = await db.transaction(async (tx) => {
@@ -157,9 +164,12 @@ export async function POST(req: Request) {
           discountPercent: quote.discountPercent,
           policy,
           status: paymentsEnabled ? "pending_payment" : "confirmed",
-          holdExpiresAt: paymentsEnabled ? new Date(now.getTime() + settings.schedule.holdMinutes * 60_000) : null,
+          holdExpiresAt: paymentsEnabled ? holdExpiresAt : null,
         })
         .returning({ id: schema.bookings.id, code: schema.bookings.code });
+
+      const created = { ...booking, userId: user.id, subscriptionId };
+      if (paymentsEnabled) return created;
 
       await tx.insert(schema.payments).values({
         bookingId: booking.id,
@@ -171,31 +181,59 @@ export async function POST(req: Request) {
         status: "succeeded",
       });
 
-      return booking;
+      return created;
     });
 
     if (!result) return fail(409, { error: "Ora aleasă nu mai e liberă.", slotTaken: true });
 
-    const confirmation: BookingConfirmation = {
-      code: result.code,
-      startsAt: startsAt.toISOString(),
-      totalDue: quote.totalDue,
-      demo: !paymentsEnabled,
-    };
-    return NextResponse.json(confirmation, { status: 201 });
+    if (!stripe) {
+      const confirmation: BookingConfirmation = {
+        code: result.code,
+        startsAt: startsAt.toISOString(),
+        totalDue: quote.totalDue,
+        demo: true,
+      };
+      return NextResponse.json(confirmation, { status: 201 });
+    }
+
+    /* ---------- Plata cu Stripe Checkout ---------- */
+    try {
+      const customerId = await ensureStripeCustomer(db, stripe, result.userId);
+      const service = settings.serviceTypes.find((t) => t.id === input.serviceTypeId);
+      const when = formatWhenRo(startsAt);
+      const checkoutUrl = await createCheckout(db, stripe, {
+        booking: { id: result.id, code: result.code, holdExpiresAt, subscriptionId: result.subscriptionId },
+        stripeCustomerId: customerId,
+        amountBani: quote.totalDue,
+        productName: `Curățenie ${service?.label ?? ""} (${result.code})`,
+        productDescription:
+          quote.sessionsCharged > 1
+            ? `Pachet de ${quote.sessionsCharged} curățenii × ${formatRon(quote.sessionPrice)}. Prima: ${when}.`
+            : `${when}, ${quote.hours} ore, echipă de ${settings.pricing.teamSize}.`,
+        saveCard: frequency.intervalDays > 0 && quote.paymentMode === "per_session",
+      });
+      const confirmation: BookingConfirmation = {
+        code: result.code,
+        startsAt: startsAt.toISOString(),
+        totalDue: quote.totalDue,
+        demo: false,
+        checkoutUrl,
+      };
+      return NextResponse.json(confirmation, { status: 201 });
+    } catch (e) {
+      console.error("Nu am putut porni plata Stripe", e);
+      // Fără pagină de plată rezervarea nu se poate finaliza: eliberăm slotul.
+      await db
+        .update(schema.bookings)
+        .set({ status: "expired", holdExpiresAt: null })
+        .where(eq(schema.bookings.id, result.id))
+        .catch((err) => console.error("Nu am putut elibera slotul", err));
+      return fail(502, { error: "Plata nu poate fi pornită acum. Încearcă din nou peste un minut." });
+    }
   } catch (e) {
     // 23P01 = exclusion constraint: altcineva a luat aceeași echipă în aceeași secundă.
     if (isPgError(e, "23P01")) return fail(409, { error: "Ora aleasă nu mai e liberă.", slotTaken: true });
     console.error("Eroare la rezervare", e);
     return fail(500, { error: "Rezervarea nu a mers. Încearcă din nou peste un minut." });
   }
-}
-
-function isPgError(e: unknown, code: string): boolean {
-  let cur: unknown = e;
-  for (let i = 0; i < 3 && cur; i++) {
-    if (typeof cur === "object" && cur !== null && "code" in cur && (cur as { code: unknown }).code === code) return true;
-    cur = (cur as { cause?: unknown }).cause;
-  }
-  return false;
 }

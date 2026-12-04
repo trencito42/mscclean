@@ -15,6 +15,13 @@
       "when": 1796384113136,
       "tag": "0001_no_overlap",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796385917407,
+      "tag": "0002_payment_provider_id",
+      "breakpoints": true
     }
   ]
 }

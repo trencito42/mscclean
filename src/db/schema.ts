@@ -178,7 +178,10 @@ export const payments = pgTable(
     kind: paymentKindEnum("kind").notNull(),
     amountBani: integer("amount_bani").notNull(),
     provider: text("provider").notNull(), // "stripe" | "demo"
+    /** Cheia noastră, unică: id-ul sesiunii Checkout (cs_…) sau cheia de idempotență a refundului. */
     providerRef: text("provider_ref").notNull(),
+    /** Id-ul de la Stripe: payment intent (pi_…) la încasare, refund (re_…) la rambursare. */
+    providerPaymentId: text("provider_payment_id"),
     status: paymentStatusEnum("status").notNull().default("pending"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },

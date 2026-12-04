@@ -53,9 +53,32 @@ cd ../mscclean && npm run sync-b4 && npm install
 - Reduceri: lunar 5%, la 2 săptămâni 10%, săptămânal 15%, +5% la pachet de 4 plătit în avans.
 - Anulare gratuită cu 24h înainte, apoi 15% reținut.
 
+## Plata cu Stripe (mod test)
+
+Fără `STRIPE_SECRET_KEY` plata e simulată. Cu cheie și bază de date:
+
+1. Pune în `.env` cheia `sk_test_…` din Stripe Dashboard și un `BOOKING_TOKEN_SECRET` lung.
+2. Pornește webhook-ul local și copiază `whsec_…` în `STRIPE_WEBHOOK_SECRET`:
+
+   ```bash
+   stripe listen --forward-to localhost:3000/api/stripe/webhook
+   ```
+
+3. Rezervă pe site și plătește cu cardul de test `4242 4242 4242 4242`, orice dată din viitor, orice CVC.
+
+Cum merge:
+
+- `POST /api/bookings` creează rezervarea ca `pending_payment` (slotul e ținut cât e deschisă pagina de plată, minim 31 de minute, cât cere Stripe) și întoarce `checkoutUrl`.
+- `POST /api/stripe/webhook` (`checkout.session.completed`) confirmă rezervarea; `checkout.session.expired` o expiră și eliberează slotul. Pagina `/rezervare/confirmare` confirmă și ea, idempotent, ca clientul să nu aștepte webhook-ul.
+- Dacă plata ajunge după ce slotul a fost luat sau rezervarea anulată, banii se returnează integral automat.
+- „Înapoi” pe pagina Stripe (`/api/checkout/cancel`) închide sesiunea și eliberează slotul.
+- La abonamentele plătite per ședință cardul se salvează (`setup_future_usage`) pentru ședințele următoare.
+- Anulare: linkul semnat de pe pagina de confirmare (`/rezervare/anulare?cod=…&t=…`). Refund automat după politica salvată pe rezervare: gratuit cu ≥ `freeHoursBefore` ore înainte, altfel se reține `lateFeePercent` din prețul ședinței. La pachetul prepaid se returnează doar ședința anulată.
+- Logica fără Stripe/DB e în `src/lib/payments.ts` (testată); apelurile Stripe în `src/server/payments.ts`.
+
 ## Ce urmează
 
-1. Plata cu Stripe (Checkout + webhook, card salvat pentru recurență, refund la anulare).
+1. Stripe: încasarea automată a ședințelor următoare cu cardul salvat; trecerea pe chei live când vin datele firmei.
 2. Cont client: rezervările mele, anulare, mutare.
 3. Admin: setări, calendar, echipe, perioade blocate.
 4. Pagina personalului: Plec / Am ajuns (verificare GPS) / Încep / Termin.
